@@ -299,6 +299,7 @@ metadata:
 <h2>Daybreak is the top of this factory, not yet the factory</h2>
 <p>The <a href="https://github.com/cwijayasundara/daybreak_v1.0">daybreak_v1.0</a> source was read against the first 24 blocks, then searched for the four added later, none of which it has. It is a strong agent, approval and app layer with no knowledge layer underneath: no extraction, ontology, identity resolution, graph or text index yet. Choose <b>Daybreak today</b> in the diagram to see the coverage.</p>
 <div id="t-day"></div>
+<div class="call"><p><b>Before showing it to a client,</b> use the released code. The review confirmed four high-severity issues: shared apps were not isolated from the platform, failed runs lost their wake-up events, model-written text could count as evidence in message review, and that reviewer was not told which datasets a recipient may see. All four were fixed and <a href="https://github.com/cwijayasundara/daybreak_v1.0/commit/9fc7cb541f5cc2fdc877392a4b68364abd48590f">released on GitHub</a> on 18 December 2026, so update and restart any older copy. Sign-in is still a development stub: keep it on one machine until single sign-on is built.</p></div>
 <div class="call"><p><b>The smallest useful next step:</b> a curator built as a Lantern (Daybreak’s name for a persistent agent) that wakes when a source changes, proposes a knowledge change, and sends it through the approval inbox Daybreak already has. It reuses the strongest parts and adds the missing loop.</p></div>
 </section>
 
@@ -350,7 +351,7 @@ const B=[
  how:'Separate the agent loop, the durable event log and the disposable sandbox. Run on the lowest autonomy that works: fixed workflow, then one agent, then a team only where work divides cleanly: multi-agent setups ranged from 81% better to 70% worse depending on the task ([Google Research](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)).',
  opt:'LangGraph / Deep Agents, Claude Managed Agents, OpenAI, Bedrock AgentCore, Temporal for long waits',
  ev:`LangChain describes [harness, runtime and environment](${L.lpa}); Anthropic [separates log, harness and sandbox](https://www.anthropic.com/engineering/managed-agents). In a 2025 study, 68% of production agents ran [10 steps or fewer](https://arxiv.org/html/2512.04123v3) before a person stepped in.`,
- first:'One agent, one trigger, resumable, with a run budget.',dn:'Event inbox, schedules, leases, budgets, webhooks and data watches. The fix that stops failed runs losing their events is in the local copy, not yet committed.'},
+ first:'One agent, one trigger, resumable, with a run budget.',dn:'Event inbox, schedules, leases, budgets, webhooks and data watches. Failed runs give their events back for a retry.'},
 {id:'A2',n:['Skills','library'],x:290.5,y:36,w:130.5,h:56,call:'acc',day:'part',rd:'P10',
  job:'Holds how the work is done: steps, judgement, edge cases and what “finished” means.',
  how:'Write a short spec, compile it to SKILL.md, test it with and without the skill, then release by tier. Bind each skill to versioned concepts so staleness shows. Keep the set each agent can see small.',
@@ -368,7 +369,7 @@ const B=[
  how:'Show source, freshness and owner on every answer. Capture edits and overrides as structured feedback. Confirm risky actions out of band, showing the raw action.',
  opt:'The client’s existing tools first: Teams, Slack, ServiceNow, Salesforce',
  ev:`Uber’s Vibe asks for [confirm or cancel](${L.vibe}) before destructive actions and expires the request after 30 minutes.`,
- first:'An approval inbox and one case view.',dn:'App builder, preview slots, rollback, approvals and inbox exist. App isolation is fixed in the local copy; release it before any demo.'},
+ first:'An approval inbox and one case view.',dn:'App builder, preview slots, rollback, approvals and inbox exist. Shared apps run isolated from the platform.'},
 {id:'S1',n:['Context service'],x:152,y:164,w:269,h:44,call:'acc',day:'none',rd:'P11',
  job:'The one door agents use for knowledge. It picks facts, text, metrics and precedents for this task and this user.',
  how:'Keyword, vector and graph lookups behind a few MCP tools. Filter permissions before the model sees anything. Return status, confidence and citations with each fact. Offer plain file search as a tool too.',
@@ -506,7 +507,7 @@ const B=[
  how:'Register every agent with an owner, purpose, scope, budget and retirement date, and give it its own identity. Effective rights are the overlap of user and agent. Derived facts inherit the strictest label of their sources. Rules that must always hold live in a policy engine, not a prompt.',
  opt:'Entra Agent ID, Okta, OpenFGA, OPA or Cedar, plus the client’s existing roles',
  ev:`Uber’s apps [hold no credentials](${L.vibe}) and act as the person using them. Anthropic decides permissions [outside agent control](https://www.anthropic.com/institute/scaling-agents). EU high-risk duties for stand-alone systems now start [2 December 2027](https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today-102nedo).`,
- first:'Single sign-on, per-agent identity and permission-trimmed retrieval.',dn:'Data access acts as the person, but sign-in is a development stub. App isolation is fixed locally, not yet released.'},
+ first:'Single sign-on, per-agent identity and permission-trimmed retrieval.',dn:'Data access acts as the person, but sign-in is a development stub. Shared apps run isolated from the platform.'},
 {id:'G2',n:['Audit,','observability','and cost'],x:18,y:388,w:104,h:338,call:'conf',day:'part',rd:'P8',
  job:'Shows what happened, how well, and what it cost. Applies to every block.',
  how:'Track cost per resolved case with a quality signal beside it. Watch freshness lag, quarantine rate, review queue age and the share settled on cheap rungs. Keep kill switches for an agent, skill, tool and source.',
