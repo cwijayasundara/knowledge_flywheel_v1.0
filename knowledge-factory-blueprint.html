@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knowledge factory blueprint</title>
+<meta name="claude:search" content="A research report and interactive reference architecture for an enterprise knowledge factory: 28 building blocks, how they connect, and what to build or buy. Readers click blocks, step through flows, choose a graph store, estimate extraction cost and browse R&D programmes. White, black and red Swiss-style layout. Also: context graph, company brain, ontology platform, agent platform blueprint.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f3f3f3);--soft:light-dark(#5a5a5a,#b0b0b0);--grey:light-dark(#ececec,#262626);--mid:light-dark(#d2d2d2,#3b3b3b);--red:light-dark(#d4002a,#e4183f);--redink:light-dark(#c00026,#ff6f88)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(32px,4.5vw,68px) max(16px,calc((100vw - 1240px)/2));border-top:6px solid var(--ink)}
+header{border:0;padding-top:clamp(28px,3.4vw,44px);padding-bottom:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:8px 56px}header p:last-child{margin:0}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:19ch}
+h2{font-size:clamp(26px,3.2vw,38px);max-width:26ch}
+h3{font-size:19px;line-height:1.25;margin-top:1.6em}
+p,li{max-width:70ch}p{margin:0 0 1em}ul,ol{padding-left:1.2em;margin:0 0 1em}li{margin-bottom:.35em}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:hover{color:var(--redink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}
+nav{position:static;background:var(--bg);border-top:1px solid var(--mid);border-bottom:1px solid var(--mid);z-index:5}
+nav div{display:flex;gap:22px;padding:0 max(16px,calc((100vw - 1240px)/2));white-space:nowrap}
+nav a{flex:none;padding:12px 0;text-decoration:none;font-size:14px;font-weight:600}
+@media(min-width:900px){nav{position:sticky;top:0}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 56px}
+.lead{font-size:18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 36px;margin:28px 0}
+.figs b{display:block;font-size:clamp(34px,4vw,48px);font-stretch:112%;font-weight:800;line-height:1;margin-bottom:10px}
+.figs p{font-size:15px;margin:0}
+button,select,input{font:inherit;color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.row>span{font-size:14px;color:var(--soft);margin-right:4px}
+.row button,.copy{min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);background:var(--bg);cursor:pointer;font-size:15px;font-weight:600;border-radius:0}
+.row button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row button:disabled{opacity:.35;cursor:default}
+.map{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;align-items:start}
+@media(max-width:1080px){.map{grid-template-columns:minmax(0,1fr)}}
+.map svg{display:block;width:100%;min-width:760px;height:auto}
+#panel{background:var(--grey);padding:22px;min-height:420px}
+#panel h3{margin-top:0;font-size:22px}#panel p,#panel li{font-size:15px}
+#panel dl{margin:0;font-size:15px}#panel dt{font-weight:700;margin-top:12px}#panel dd{margin:2px 0 0}
+.leg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin:0 0 12px}
+.leg i{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:7px;border:1.5px solid transparent}
+.f-red{background:var(--red)}.f-acc{background:var(--bg);border:3px solid var(--red)!important}.f-ink{background:var(--ink)}.f-grey{background:var(--mid)}.f-out{background:var(--bg);border-color:var(--ink)!important}.f-dash{background:var(--bg);border:1.5px dashed var(--soft)!important}
+svg text{font-family:Archivo,Helvetica,Arial,sans-serif;fill:var(--ink)}
+svg .pl{fill:none;stroke:var(--mid);stroke-width:1.2}
+svg .pt{font-size:12.5px;font-weight:600;fill:var(--soft)}
+svg .al{font-size:12.5px}
+svg .ar{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .b{cursor:pointer}svg .b text{font-size:13.5px;font-weight:650;pointer-events:none}
+svg .b rect{stroke-width:1.5;stroke:transparent}
+svg .b.red rect{fill:var(--red)}svg .b.red text{fill:#fff}
+svg .b.acc rect{fill:var(--bg);stroke:var(--red);stroke-width:3}svg .b.ink rect{fill:var(--ink)}svg .b.ink text{fill:var(--bg)}
+svg .b.grey rect{fill:var(--mid)}
+svg .b.out rect{fill:var(--bg);stroke:var(--ink)}
+svg .b.dash rect{fill:var(--bg);stroke:var(--soft);stroke-dasharray:5 4}
+svg .b.dim{opacity:.22}svg .b.on rect{stroke:var(--ink);stroke-width:5}svg .b.red.on rect,svg .b.grey.on rect{stroke:var(--ink)}svg .b.ink.on rect{stroke:var(--red)}
+svg .b:focus{outline:none}svg .b:focus-visible rect{stroke:var(--redink);stroke-width:5}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 20px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--mid)}
+thead th{border-top:3px solid var(--ink);font-size:14px}
+tbody th,td:first-child{font-weight:650}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-top:2px solid var(--ink)}.stack td,.stack tbody th{display:block;border:0;padding:3px 0}.stack tbody th{font-size:17px}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-weight:400}.stack td:empty{display:none}}
+.tag{font-size:13px;color:var(--soft);white-space:nowrap}
+.bar{display:grid;grid-template-columns:minmax(130px,230px) 1fr;gap:4px 14px;align-items:center;margin:0 0 8px;font-size:15px}
+.bar div{display:flex;align-items:center;gap:8px}.bar i{display:block;height:24px;background:var(--mid);flex:none}.bar.hi i{background:var(--red)}.bar b{font-variant-numeric:tabular-nums}
+.call{border:2px solid var(--ink);padding:18px 20px;margin:22px 0}.call p:last-child{margin:0}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px 20px;margin-bottom:20px}
+.calc label{font-size:14px;font-weight:600;display:block}
+.calc input,.calc select{width:100%;min-height:44px;font-size:16px;border:1.5px solid var(--ink);background:var(--bg);padding:8px;border-radius:0;margin-top:4px}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 24px;margin-bottom:18px}
+.chk label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}.chk input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.out{background:var(--grey);padding:20px 22px}.out h3{margin-top:0}
+pre{background:var(--grey);padding:16px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:0 0 8px}
+details{border-top:1px solid var(--mid);padding:12px 0}summary{cursor:pointer;font-weight:650;min-height:28px}
+details>*:not(summary){margin-top:10px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 36px}
+.steps li{border-top:3px solid var(--ink);padding:12px 0 18px;font-size:15px;margin:0}.steps b{display:block;font-size:17px;margin-bottom:3px}
+figure{margin:0 0 20px}figcaption{font-size:14px;color:var(--soft);margin-top:10px;max-width:75ch}
+.inv svg{width:100%;min-width:720px;height:auto}
+.inv .n rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.inv .n.hit rect{fill:var(--red);stroke:var(--red)}.inv .n.hit text{fill:#fff}.inv .n text{font-size:14px}.inv .n .t{font-weight:700}
+.inv .e{stroke:var(--soft);stroke-width:1.5;fill:none}.inv .e.hit{stroke:var(--red);stroke-width:3.5}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<h1>Build the loop that certifies knowledge, and buy the stores around it</h1>
+<div><p class="lead">Accounts from Uber, Netflix, Anthropic, LangChain and Databricks point to one pattern: connect the systems, refine the mess into trusted facts, serve them to agents, and let agent work improve them. Stores, runtimes and gateways are becoming utilities, and catalogue vendors and large integrators already sell parts of the rest. What this research did not find anyone neutral supplying is the <b>measured loop: test each knowledge change on closed cases, have a named owner certify it, and keep it fresh across platforms</b>. That is the offering, and the first pilot must prove it.</p>
+<p>Below are 28 building blocks and how they fit together. Select a block for its job, options, evidence and first version, or play one of the six flows. To hand out the work, use the companion page: <a href="https://claude.ai/artifact/PNfUwoBbtNjmXPMpE5yxBJ">190 parts in eleven work packages</a>. Research as of 18 December 2026.</p></div>
+</header>
+<nav aria-label="Sections"><div class="scroll" id="navl"></div></nav>
+
+<section id="blocks" style="border-top:0;padding-top:28px">
+<h2>The building blocks of a knowledge factory</h2>
+<div class="row" id="modes"><span>Colour by</span></div>
+<div class="row" id="flows"><span>Play a flow</span></div>
+<p class="leg" id="leg"></p>
+<div class="map">
+<figure><div class="scroll" id="svgbox"></div>
+<figcaption>Data rises on the left; learning returns on the right. Nothing reaches agents as trusted unless it passes validation or the certification desk. The architecture is this report's synthesis, drawn from the sources cited in each block. Mappings, the projection compiler, the correlation engine and the pipeline runtime were added after a closer reading of the two Netflix posts.</figcaption></figure>
+<div id="panel" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="concepts">
+<h2>One invoice shows how all the terms fit together</h2>
+<p>Knowledge graph, context graph, company brain and knowledge factory are used loosely, and “context graph” alone has at least three competing definitions. Select a term to see which part of the same example it covers.</p>
+<div class="row" id="terms"></div>
+<figure class="inv"><div class="scroll" id="inv"></div></figure>
+<div class="out" id="termout" aria-live="polite"></div>
+<details style="margin-top:20px"><summary>Other terms used on this page</summary><div id="t-glo"></div></details>
+<h3>The short version</h3>
+<ul>
+<li><b>Ontology and taxonomy</b> say what kinds of things exist and what the words mean. The <b>knowledge graph</b> holds the actual things. The <b>semantic layer</b> says how to calculate a number.</li>
+<li>The <b>context graph</b>, as used here, records what was decided, under which rule, on whose authority, and how it turned out.</li>
+<li><b>GraphRAG</b> is a way to retrieve connected evidence. <b>Agent memory</b> is a discipline for what an agent carries forward. Both can use the same store.</li>
+<li>The <b>company brain</b> is the asset. The <b>knowledge factory</b> is the production line that keeps it correct.</li>
+</ul>
+</section>
+
+<section id="industry">
+<h2>Leaders are scaling fast, but the financial return is still unproven</h2>
+<div class="figs" id="figs"></div>
+<h3>What each organisation has actually built</h3>
+<div id="t-ind"></div>
+<h3>Are there really more agents than people?</h3>
+<p>One organisation documents it well: Anthropic, at roughly eight concurrently running agents per employee. McKinsey was <a href="https://fortune.com/2026/01/14/how-to-get-hired-at-mckinsey-ai-tools-liberal-arts-creativity/">reported</a> at about 20,000 agents for about 40,000 people (some later press says 25,000), which is below one to one. Gartner's figure of over 150,000 agents per Fortune 500 firm by 2028 is a <a href="https://computerworld.com/article/4165686/gartner-sees-untamed-growth-in-agentic-ai.html">forecast</a>. These count different things (running instances, built agents, a projection), so they should not be put on one chart. This research found no audited ratio for any organisation.</p>
+<div class="call"><p><b>Do not use “95% of AI pilots fail”.</b> In that 2025 MIT NANDA paper, about 20% of firms piloted and 5% reached production, so about a quarter of pilots succeeded. It was not peer reviewed, and critics say the authors did not disclose that they build or sell agent technology (<a href="https://80000hours.org/?p=96143">critique</a>).</p></div>
+</section>
+
+<section id="graphs">
+<h2>RDF for shared meaning, property graphs for traversal, SQL for metrics</h2>
+<p>The choice is less binary than vendors suggest. Keep a small, versioned model of meaning that can be exported, and generate what each store needs from it. Give every entity a stable web-style identifier (an IRI) so that stores stay replaceable.</p>
+<div id="t-rdf"></div>
+<h3>How Netflix unifies its models</h3>
+<p><a href="https://netflixtechblog.com/uda-unified-data-architecture-6a6aee261d8d">Netflix UDA</a> defines a business concept once in a small shared modelling language called Upper, then generates the schemas that other systems need. The post says GraphQL and Avro are supported today, and that warehouse (Iceberg) tables are created and filled automatically. Mappings link each concept to where its data lives, so people can find and move data by meaning. Most data stays in its source systems. It gives each model an owner and hides RDF from domain teams.</p>
+<h3>How the Neo4j knowledge layer maps to the blocks</h3>
+<div id="t-neo"></div>
+<h3>Which should this client use?</h3>
+<p>Tick what is true for the domain. The result combines stores when needs conflict.</p>
+<div class="chk" id="chk"></div>
+<div class="out" id="pick" aria-live="polite"></div>
+<div class="two">
+<div><h3>Facts that have changed recently</h3><ul id="stale"></ul></div>
+<div><h3>Who uses what</h3><ul id="users"></ul></div>
+</div>
+</section>
+
+<section id="ontology">
+<h2>Draft ontologies from data, but never let the data decide meaning</h2>
+<p>Schemas and query logs show how systems <i>store</i> things. They are good for proposing candidates and mappings. They also encode the ambiguity you are trying to remove: Anthropic's data team found an LLM-generated semantic layer was <a href="https://claude.com/blog/how-anthropic-enables-self-service-data-analytics-with-claude">net negative</a> against a smaller human-curated one.</p>
+<ol class="steps" id="onto"></ol>
+<div class="two">
+<div><h3>Standards to start from</h3><div id="t-std"></div></div>
+<div><h3>How people should approve</h3>
+<p>Reviewers defer to the machine. In a study of 19 ontology engineers, accuracy rose from 70.5% to 83.2% when the model's suggestion was right, and <b>fell from 71.9% to 43.9% when it was wrong</b> (<a href="https://arxiv.org/html/2507.14552v1">study</a>). There was no significant net gain, and these were specialists, not business users. So the approval screen is a core component:</p>
+<ul><li>Show the source evidence and counter-examples before the model's verdict. Never pre-select “approve”.</li>
+<li>Plant known-wrong suggestions to measure whether reviewers are still reading.</li>
+<li>Ask for decisions on patterns and batches, such as “treat Ltd and Limited as the same”, not on single rows.</li>
+<li>Make certification count: certified terms must outrank drafts in retrieval, and risky actions must require them. NVIDIA's tool <a href="https://github.com/NVIDIA/auto-ontology/blob/main/docs/architecture.md">does not do this</a> today.</li></ul></div>
+</div>
+</section>
+
+<section id="messy">
+<h2>Text should stay text; identity and consequential facts go in the graph</h2>
+<p>Turning every document into nodes and edges is costly and loses information. In an independent study, only <b>about 65%</b> of the entities needed to answer were present in the extracted graph, across two question sets. Graphs did help on questions that join several facts, and combining both methods won.</p>
+<figure><div id="bars"></div><figcaption>Accuracy on a third, multi-hop question set, percent, Llama 3.1 70B. Combined score derived from the paper's reported 6.4-point gain. Source: <a href="https://arxiv.org/html/2502.11371v2">RAG vs GraphRAG</a>, an independent preprint on small public datasets. On single-fact questions plain retrieval was as good or better.</figcaption></figure>
+<div class="call"><p><b>Promotion rule.</b> Move a fact from text into the graph only if an agent will act on it, it joins two systems, it must be approved or audited, its history matters, or it is asked for repeatedly. Otherwise keep the text, and link it to the entities it mentions.</p></div>
+<h3>What to do with each kind of source</h3>
+<div id="t-src"></div>
+<h3>The escalation ladder: stop at the first rung that passes</h3>
+<p>This generalises Netflix's <a href="https://netflixtechblog.com/ontology-driven-observability-building-an-end-to-end-knowledge-graph-at-netflix-scale-421392cf5adf">entropy reduction ladder</a>, whose five rungs are regex, catalogue validation, API enrichment, constrained LLM classification and probabilistic correlation. Netflix publishes no accuracy or cost results, so treat it as a design pattern, not proof. </p>
+<ul><li><b>Agents as entropy reducers.</b> Netflix calls unstructured information “entropy”. Each enricher takes noisy input, may use a model, and must emit typed facts. The next one reads what earlier ones wrote.</li>
+<li><b>Correlation engine.</b> It links 13 kinds of signal inside a 10-minute window, scores each chain (time proximity × 0.6 + severity × 0.4), drops anything under 0.6, and proposes a cause with its evidence. In business terms: link an invoice, an email and a contract change into one case.</li>
+<li><b>Knowledge flywheel.</b> Observe, enrich, infer, adapt: patterns found in one cycle become detection rules in the next. It is working when the share of items settled on the cheap rungs rises over time.</li></ul>
+<div id="t-lad"></div>
+<h3>What running extraction costs: review time, not tokens</h3>
+<p>Change the assumptions. The review rate usually matters more than the model.</p>
+<div class="calc" id="calc">
+<label>Documents per month<input id="c-docs" type="number" min="0" value="10000"></label>
+<label>Pages per document<input id="c-pages" type="number" min="0" value="5"></label>
+<label>Candidate facts per document<input id="c-facts" type="number" min="0" value="10"></label>
+<label>Facts sent to a person, %<input id="c-rate" type="number" min="0" max="100" value="5"></label>
+<label>Seconds per reviewed fact<input id="c-sec" type="number" min="0" value="45"></label>
+<label>Reviewer cost, $ per hour<input id="c-hour" type="number" min="0" value="50"></label>
+<label>Extraction model (batch)<select id="c-model"><option value=".05,.25">Haiku 5.5</option><option value="1,5" selected>Sonnet 5.5</option><option value="2,10">Opus 5.5</option></select></label>
+<label>Pages needing layout parsing, %<input id="c-lay" type="number" min="0" max="100" value="100"></label>
+</div>
+<div id="cout" aria-live="polite"></div>
+<p class="tag" style="white-space:normal">Illustrative only. Assumes 600 tokens per page, a 1,500-token prompt and 600 output tokens per document, <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude batch prices</a>, and $10 per 1,000 pages of layout parsing (secondary source). Review times of 25 to 70 seconds per fact come from <a href="https://arxiv.org/pdf/1907.09657">Gao et al.</a> The GraphRAG row applies token multiples measured in <a href="https://arxiv.org/html/2506.05690v3">GraphRAG-Bench</a>.</p>
+</section>
+
+<section id="fresh">
+<h2>A curator proposes, an evaluator tests, an owner releases</h2>
+<p>LangChain's <a href="https://www.langchain.com/blog/knowledge-factory">knowledge factory</a> surrounds the knowledge itself with three things: working agents that flag gaps, a background curator that fixes them, and storage. It describes no evaluator, approval gate, provenance, permission model or conflict rule for knowledge changes. Those are the missing pieces to add.</p>
+<ol class="steps" id="cur"></ol>
+<div class="two">
+<div><h3>What the curator hands over</h3>
+<pre id="code1">change: CHG-0412
+type: alias                # fact | alias | rule gap | skill | ontology
+target: kf:Supplier/ACME-LTD@v7
+proposal: add alias "Acme Limited (UK)"
+evidence:
+  - source: erp.vendor_master#88121
+    as_of: 2026-12-17
+  - source: contract C-7, p.1
+    quote: "Acme Limited (UK), company no. ..."
+raised_by: [flag F-91, trace T-5520]
+conflicts: none
+impact: {skills: 2, open_cases: 14}
+tests: {replayed: 150, fixed: 9, broken: 0}
+risk: medium               # decides who must approve
+owner: ap-process-owner
+status: awaiting_owner</pre><button class="copy" data-c="code1">Copy</button>
+<p class="tag" style="white-space:normal;margin-top:8px">Invented example values.</p></div>
+<div><h3>Rules for the curator agent</h3>
+<ul><li>It may read sources, traces and flags. It may <b>only write proposals</b>, never published knowledge.</li>
+<li>Every claim needs a source span. No source, no proposal.</li>
+<li>Conflicts are settled by the authority of the source for that field, then validity date, then recency. “Newest wins” would let a chat message override a signed contract.</li>
+<li>It may not treat agents' own output as evidence, or it will learn its own mistakes.</li>
+<li>It runs nightly and on urgent flags, with a spend cap.</li>
+<li>Low-risk, reversible fixes can be auto-released once the measured error rate supports it. Money, policy, access and customer facts always need an owner.</li></ul>
+<p>The caution is evidence-based: human-curated skills raised pass rates by <a href="https://arxiv.org/abs/2602.12670">about 16 points</a>, while the first version of the same paper found no average benefit from skills that models wrote for themselves.</p></div>
+</div>
+<h3>When something underneath changes</h3>
+<p>Make every derived record a function of cached extractions plus versions. Updates then invalidate only what depends on them. Design matters: removing 10% of one corpus took 9 to 14 seconds in two systems and 3.7 hours in a third (<a href="https://arxiv.org/pdf/2611.11010">vendor-authored test</a>).</p>
+<div id="t-chg"></div>
+</section>
+
+<section id="agents">
+<h2>Agents load little, look up on demand, and record at the moment they act</h2>
+<div id="t-mem"></div>
+<h3>The three memories through one agent run</h3>
+<ol class="steps" id="run"></ol>
+<p>Do not choose a memory product on public benchmark scores. An audit found 6.4% of the LoCoMo answer key wrong, and its judge accepted about 63% of deliberately vague wrong answers (<a href="https://dev.to/penfieldlabs/we-audited-locomo-64-of-the-answer-key-is-wrong-and-the-judge-accepts-up-to-63-of-intentionally-33lg">audit by a memory vendor</a>).</p>
+<div class="two">
+<div><h3>Turning business knowledge into skills</h3>
+<p>Skills should say <i>how</i> to work and point to definitions by versioned identifier. They should never restate them. That link is what lets a changed definition mark a skill as stale. Anthropic's data team saw accuracy drift from about 95% to about 65% in a month until skills lived beside the data models (<a href="https://claude.com/blog/how-anthropic-enables-self-service-data-analytics-with-claude">self-reported</a>).</p>
+<pre id="code2">---
+name: resolve-price-mismatch
+description: Resolve an invoice whose price differs
+  from the purchase order or contract.
+metadata:
+  kf.concepts: "fin:ThreeWayMatch@3.2 fin:Supplier@2.0"
+  kf.policies: "AP-07@5"
+  kf.tools: "erp.match_invoice"
+  kf.owner: "ap-process-owner"
+  kf.review_by: "2027-03-31"
+  kf.eval_suite: "ap-disputes-150"
+---</pre><button class="copy" data-c="code2">Copy</button>
+<p class="tag" style="white-space:normal;margin-top:8px">Proposed design using the open <a href="https://agentskills.io/specification">SKILL.md</a> metadata field. This research found no production example, so it is an R&amp;D item.</p></div>
+<div><h3>Where each kind of knowledge belongs</h3><div id="t-place"></div></div>
+</div>
+<h3>What Uber adds to the design</h3>
+<ul id="uber"></ul>
+<h3>Persistent agents need governance outside the model</h3>
+<p>A persistent agent owns a goal rather than a single request. It wakes on events, on a schedule, or on one it sets itself; saves its state outside the process so a crash or a three-day wait costs nothing; and learns in background runs that LangChain calls “dreaming”. Its memory has three scopes: private to a user, shared by an agent, and organisation-wide, which is usually read-only.</p>
+<p>LangChain's <a href="https://www.langchain.com/blog/building-persistent-agents">four pillars</a> are goal-oriented, always on, improving over time, and multiplayer across many surfaces. Two controls matter most in practice: an identity per agent, limited to the overlap of its own rights and the user's; and approval matched to how reversible the action is.</p>
+<div id="t-risk"></div>
+</section>
+
+<section id="rnd">
+<h2>Thirteen R&amp;D programmes, in the order they earn their place</h2>
+<p>Each has a question, a test and a reason to stop. Select “Show blocks” to see where a programme sits in the diagram.</p>
+<p>The <a href="https://claude.ai/artifact/PNfUwoBbtNjmXPMpE5yxBJ#research">component breakdown</a> splits these into 44 smaller questions with owners’ packages. Three gates come first: closed cases can be judged, a simple agent with search has a baseline score, and the four-arm test is run. The modelling language is designed on paper during the pilot. The compiler and the correlation engine wait for the second domain.</p>
+<div id="rdl"></div>
+</section>
+
+<section id="offer">
+<h2>Sell one exception queue first, and make it prove the knowledge helps</h2>
+<div class="two">
+<div><h3>The approach</h3>
+<p>Start with a diagnostic, run a fixed-price pilot on one exception-heavy process, then charge a subscription per domain for keeping its knowledge certified and fresh. Write into the client's existing platform (Databricks, Snowflake, Microsoft, AWS, Neo4j) rather than competing with it.</p>
+<p><b>The pilot must run four arms on the same cases:</b></p>
+<ol><li>Today's process and rules.</li><li>A strong model with search over the same data.</li><li>Arm 2 plus certified definitions and skills, as plain files.</li><li>Arm 3 plus the knowledge graph.</li></ol>
+<p>Arm 3 against arm 2 shows whether certified knowledge pays. Arm 4 against arm 3 shows whether the graph does. Agree the margin before seeing results. Use at least 150 closed cases: that can detect a lift of about 11 points, while 60 cases can only detect about 18 (estimate, assuming a quarter of cases change result between arms). This research found no independent enterprise-scale study that settles the question.</p></div>
+<div><h3>Best first domain</h3>
+<p><b>Invoice, purchase order and contract mismatches.</b> High volume, a clear right answer, and it crosses ERP, contracts and email. Two cautions: Asurion reportedly went from under 20% to over 70% touchless with <a href="https://www.beri.net/article/asurion-copilot-studio-invoice-exception-agent-touchless-ap-20-to-70-percent-dynamics-365-finance">an agent applying fixed rules and no graph</a> (vendor story, baseline unclear), so target the exceptions that rules cannot close. And check API rights first: <a href="https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf">SAP's API policy</a> (§2.2.2) bars autonomous agents outside SAP-endorsed routes.</p>
+<p>Next in line: contract obligations and procurement (reuses the same entities), then IT incidents. Choose KYC, claims or credit first only with an existing regulated client.</p>
+<p><b>Skip the graph entirely</b> when there is one clean source and a fixed set of questions. SQL or a metrics layer is enough.</p></div>
+</div>
+<h3>The offer, stage by stage</h3>
+<div id="t-offer"></div>
+<h3>Who else sells this</h3>
+<div id="t-comp"></div>
+<h3>Build, buy or partner</h3>
+<p>The diagram's default colours carry this decision. The reasoning: within about six weeks of each other, <a href="https://docs.snowflake.com/user-guide/snowflake-horizon/business-ontology">Snowflake</a>, <a href="https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation">AWS</a> and <a href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai">Databricks</a> all launched native context or ontology features (the ontology parts from Snowflake and AWS are still in preview), with AWS storing context graphs free for its own sources, and <a href="https://github.com/NVIDIA/auto-ontology">NVIDIA</a> and <a href="https://github.com/aws/context-ontology-accelerator">AWS</a> giving away ontology generators. Do not charge for storage or generation.</p>
+<div id="t-risks"></div>
+</section>
+
+<section id="daybreak">
+<h2>Daybreak is the top of this factory, not yet the factory</h2>
+<p>The <a href="https://github.com/cwijayasundara/daybreak_v1.0">daybreak_v1.0</a> source was read against the first 24 blocks, then searched for the four added later, none of which it has. It is a strong agent, approval and app layer with no knowledge layer underneath: no extraction, ontology, identity resolution, graph or text index yet. Choose <b>Daybreak today</b> in the diagram to see the coverage.</p>
+<div id="t-day"></div>
+<div class="call"><p><b>The smallest useful next step:</b> a curator built as a Lantern (Daybreak’s name for a persistent agent) that wakes when a source changes, proposes a knowledge change, and sends it through the approval inbox Daybreak already has. It reuses the strongest parts and adds the missing loop.</p></div>
+</section>
+
+<section id="limits">
+<h2>What is solid, what is inference, and what could not be verified</h2>
+<div class="two"><div>
+<h3>How far to trust this</h3>
+<ul>
+<li>All the links in the brief were read. The two Netflix posts were first read from mirrors and later in full in a browser, with the main figures of the observability post. Figures inside some other images were not read.</li>
+<li>Almost every company result is self-reported. The table above marks independent evidence.</li>
+<li>The 28-block architecture, build-or-buy calls, stage durations, thresholds and R&amp;D order are this report's judgement. Validate them with a pilot.</li>
+<li>Some figures, including McKinsey's and Gartner's, come from press coverage because the originals could not be opened.</li>
+</ul></div><div>
+<h3>Questions no source could answer</h3>
+<ul>
+<li>Does a knowledge factory improve task success? No controlled study found.</li>
+<li>Do context graphs pay back? No named case with measured outcomes. Forrester argues that keeping traces <a href="https://www.forrester.com/blogs/context-graphs-are-a-convergence-not-an-invention/">accurate</a> is harder than storing them.</li>
+<li>Do files, vectors or graphs work best behind the same factory? No comparison found.</li>
+<li>What does graph retrieval do at ten million documents? The tests found were tiny.</li>
+<li>What do pilots and ontology upkeep cost? No public benchmark, so no price is given here.</li>
+</ul></div></div>
+<h3>Claims to keep out of client decks</h3>
+<ul id="avoid"></ul>
+<h3>Sources</h3>
+<div id="srcs"></div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// Tiny inline markup: [text](url) and **bold**. All strings below are authored here.
+const m=s=>String(s).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const tbl=(id,h,r)=>$(id).innerHTML='<table class="stack"><thead><tr>'+h.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>'+r.map(x=>'<tr>'+x.map((c,i)=>i?`<td>${m(c)}</td>`:`<th scope="row">${m(c)}</th>`).join('')+'</tr>').join('')+'</tbody></table>';
+
+$('navl').innerHTML=[['blocks','Building blocks'],['concepts','How terms link'],['industry','Industry'],['graphs','RDF or LPG'],['ontology','Ontologies'],['messy','Messy data'],['fresh','Curator'],['agents','Agents and memory'],['rnd','R&amp;D'],['offer','Offering'],['daybreak','Daybreak'],['limits','Evidence']].map(a=>`<a href="#${a[0]}">${a[1]}</a>`).join('');
+
+/* ---------- blocks ---------- */
+// call: build | conf | buy ; day: have | part | none
+const L={
+ nf:'https://netflixtechblog.com/ontology-driven-observability-building-an-end-to-end-knowledge-graph-at-netflix-scale-421392cf5adf',
+ uda:'https://netflixtechblog.com/uda-unified-data-architecture-6a6aee261d8d',
+ lkf:'https://www.langchain.com/blog/knowledge-factory',lpa:'https://www.langchain.com/blog/building-persistent-agents',
+ gw:'https://www.uber.com/gb/en/blog/designing-mcp-gateway/',sk:'https://www.uber.com/gb/en/blog/optimizing-ubers-agent-skills/',fac:'https://www.uber.com/us/en/blog/efficient-software-factory/',vibe:'https://www.uber.com/gb/en/blog/ai-vibe-coding/',bench:'https://www.uber.com/gb/en/blog/uber-swe-benchmark/',
+ n5:'https://neo4j.com/blog/graph-database/build-a-knowledge-layer-ground-decisions-in-precedent/',n4:'https://neo4j.com/blog/graph-database/build-a-knowledge-layer-connect-your-data-sources-with-a-composite-database/',n2:'https://neo4j.com/blog/graph-database/build-a-knowledge-layer-map-your-data-with-an-ontology/',
+ an:'https://claude.com/blog/how-anthropic-enables-self-service-data-analytics-with-claude'};
+const B=[
+{id:'A1',n:['Persistent','agent runtime'],x:152,y:36,w:130.5,h:56,call:'buy',day:'have',rd:'',
+ job:'Keeps agents alive for days: wakes them on events, schedules or their own plan, saves state, and pauses cheaply while waiting for approval.',
+ how:'Separate the agent loop, the durable event log and the disposable sandbox. Run on the lowest autonomy that works: fixed workflow, then one agent, then a team only where work divides cleanly: multi-agent setups ranged from 81% better to 70% worse depending on the task ([Google Research](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)).',
+ opt:'LangGraph / Deep Agents, Claude Managed Agents, OpenAI, Bedrock AgentCore, Temporal for long waits',
+ ev:`LangChain describes [harness, runtime and environment](${L.lpa}); Anthropic [separates log, harness and sandbox](https://www.anthropic.com/engineering/managed-agents). In a 2025 study, 68% of production agents ran [10 steps or fewer](https://arxiv.org/html/2512.04123v3) before a person stepped in.`,
+ first:'One agent, one trigger, resumable, with a run budget.',dn:'Event inbox, schedules, leases, budgets, webhooks and data watches. The fix that stops failed runs losing their events is in the local copy, not yet committed.'},
+{id:'A2',n:['Skills','library'],x:290.5,y:36,w:130.5,h:56,call:'acc',day:'part',rd:'P10',
+ job:'Holds how the work is done: steps, judgement, edge cases and what “finished” means.',
+ how:'Write a short spec, compile it to SKILL.md, test it with and without the skill, then release by tier. Bind each skill to versioned concepts so staleness shows. Keep the set each agent can see small.',
+ opt:'SKILL.md in Git, MCP Skills extension, LangSmith Context Hub',
+ ev:`Uber grew from 1 to [5,000+ skills in a year](${L.sk}) and replays real prompts with and without each skill. Selection accuracy fell from 92% at 64 skills to 64% at 256 in [one sweep](https://arxiv.org/pdf/2607.10113) (secondary report).`,
+ first:'Two or three skills for one process, each with an owner and test cases.',dn:'Five skills with content hashes and frozen recipes. No owners, tests or usage data, and Lanterns cannot use them.'},
+{id:'A3',n:['Agent','memory'],x:429,y:36,w:130.5,h:56,call:'buy',day:'part',rd:'P7',
+ job:'Carries forward what one agent, user or case needs: the conversation, durable facts and past runs.',
+ how:'Buy the storage. Build the write rules: source, scope, confidence, expiry, and who may promote a memory into shared knowledge. Support both “superseded” and true deletion.',
+ opt:'LangGraph store, AgentCore Memory, Zep / Graphiti, Mem0, Letta, neo4j-agent-memory (Labs)',
+ ev:`OWASP lists [memory and context poisoning](https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/) among its top agent risks. Public benchmarks are disputed, so test on your own cases.`,
+ first:'Case state plus a short user profile. No shared writes.',dn:'Thread state and private long-term files work. No provenance, expiry or shared scope.'},
+{id:'A4',n:['Apps, inbox','and case views'],x:567.5,y:36,w:130.5,h:56,call:'conf',day:'have',rd:'P9',
+ job:'Where people ask, approve, correct and see the evidence behind an answer.',
+ how:'Show source, freshness and owner on every answer. Capture edits and overrides as structured feedback. Confirm risky actions out of band, showing the raw action.',
+ opt:'The client’s existing tools first: Teams, Slack, ServiceNow, Salesforce',
+ ev:`Uber’s Vibe asks for [confirm or cancel](${L.vibe}) before destructive actions and expires the request after 30 minutes.`,
+ first:'An approval inbox and one case view.',dn:'App builder, preview slots, rollback, approvals and inbox exist. App isolation is fixed in the local copy; release it before any demo.'},
+{id:'S1',n:['Context service'],x:152,y:164,w:269,h:44,call:'acc',day:'none',rd:'P11',
+ job:'The one door agents use for knowledge. It picks facts, text, metrics and precedents for this task and this user.',
+ how:'Keyword, vector and graph lookups behind a few MCP tools. Filter permissions before the model sees anything. Return status, confidence and citations with each fact. Offer plain file search as a tool too.',
+ opt:'Thin service over the client’s stores; Neo4j Context Engine (private preview), Foundry IQ, AWS Context',
+ ev:`Combining text and graph retrieval beat either alone in [one independent study](https://arxiv.org/html/2502.11371v2). Uber calls richer upfront context its [most powerful lever](${L.fac}) for cutting search overhead.`,
+ first:'Five tools: find entity, get facts, search text, get metric, find precedent.',dn:'A safe query tool for two demo tables only.'},
+{id:'S2',n:['Tool and model gateway'],x:429,y:164,w:269,h:44,call:'buy',day:'part',rd:'P12',
+ job:'Controls every action agents take in other systems, and which models they may call at what cost.',
+ how:'Crawl existing APIs, draft tool descriptions, and register them switched off until the owning team enables them. Check user, agent, tool and arguments on each call. Redact and log.',
+ opt:'AgentCore Gateway, Unity AI Gateway, Kong, or the client’s API gateway with MCP',
+ ev:`Uber’s [MCP gateway](${L.gw}) fronts 800+ servers and 5,000+ tools on the principle that discovery does not imply exposure. MCP’s [July 2026 release](https://modelcontextprotocol.io/specification/2026-07-28/changelog) is stateless, which suits gateways.`,
+ first:'Read-only tools for two systems, plus one approved write.',dn:'Allow-listed, read-only calls that act as the viewer. No central gateway.'},
+{id:'K1',n:['Ontology registry'],x:152,y:284,w:176.7,h:48,call:'build',day:'none',rd:'P11 P2 P3',
+ job:'The versioned model of meaning: concepts, terms, rules, owners, and the business process with its states and deadlines. Small and slow-changing.',
+ how:'Keep it as files in Git with named owners per module. Reuse standards first. Write the pilot’s rules and schemas by hand from it. Generating them is the job of the projection compiler, from the second domain. Write into the client’s native ontology.',
+ opt:'RDF, SHACL and SKOS inside; Unity Ontology, Fabric IQ, Snowflake, Neo4j or Palantir as targets',
+ ev:`Netflix’s [UDA](${L.uda}) models once and projects everywhere, hiding RDF from domain teams. Business process is also the first of six layers in Neo4j’s [Context Engine](https://neo4j.com/blog/news/neo4j-context-engine/). Databricks now [imports and exports RDF and OWL](https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai).`,
+ first:'20 to 50 competency questions and only the concepts they need.',dn:'Absent.'},
+{id:'K7',n:['Mappings and','source catalogue'],x:336.7,y:284,w:176.7,h:48,call:'build',day:'none',rd:'P2 P3',
+ job:'Links each concept to the table, column or document field where its data lives, and can be followed both ways.',
+ how:'Describe each source system in the same modelling language. Store mappings as versioned records with owners. Test every mapping on sample data, and flag it when the source changes.',
+ opt:'Own registry, or write into the client’s catalogue: Unity, Atlan, Collibra, OpenMetadata',
+ ev:`Netflix’s [UDA](${L.uda}) treats mappings as data, lists only assets tied to a concept, and walks them in both directions to find data.`,
+ first:'Hand-written mappings for the pilot’s invoice, order and supplier tables.',dn:'Absent.'},
+{id:'K8',n:['Projection','compiler'],x:521.3,y:284,w:176.7,h:48,call:'build',day:'none',rd:'P3',
+ job:'Turns one model into the schemas other systems need, so definitions do not drift apart.',
+ how:'Read the model into one internal form, then write one generator per target. Record what each target cannot express. Write the first pilot’s schemas by hand, so nobody waits for this.',
+ opt:'Own generators for SHACL, JSON Schema, graph types, SQL, GraphQL, Avro and metric files',
+ ev:`Netflix’s [UDA](${L.uda}) generates GraphQL and Avro from its Upper language, and records mappings for what it generates. It does not say what is lost in translation.`,
+ first:'None in the first pilot. From the second domain, replace the hand-written schemas.',dn:'Absent.'},
+{id:'K2',n:['Claims ledger'],x:152,y:340,w:546,h:42,call:'build',day:'none',rd:'P5',
+ job:'The system of record for facts. Every claim keeps its source, dates, confidence, status and approver.',
+ how:'Store claims, never bare facts. Record when it was true and when we learned it. Statuses: candidate, quarantined, approved, rejected, superseded. Graph, text and metric stores are rebuilt from here.',
+ opt:'Postgres or Iceberg tables; an RDF quad store if the client already runs one',
+ ev:`Chunk-level provenance is what makes [exact deletion](https://arxiv.org/pdf/2611.11010) possible. Zep’s [four-timestamp model](https://arxiv.org/abs/2501.13956) is a useful precedent. The ledger as source of truth is this report’s design choice.`,
+ first:'One table with a strict envelope and an approval status.',dn:'Absent.'},
+{id:'K3',n:['Knowledge graph'],x:152,y:390,w:130.5,h:48,call:'buy',day:'none',rd:'P11 P3',
+ job:'Connected entities for multi-hop questions: who supplies what, under which contract, owned by whom.',
+ how:'Load approved claims only. Support one RDF route and one property-graph route behind the same interface. Leave data in place with a virtual graph where copying is not allowed.',
+ opt:'Neo4j, Neptune, GraphDB, Stardog, Ontop for virtual graphs, or Postgres when hops are shallow',
+ ev:`Uber’s engineering graph has [24M nodes and 80M edges](${L.fac}) from 30+ systems. Airbnb serves [4 to 8 hop queries](https://airbnb.tech/infrastructure/scaling-airbnbs-identity-graph-with-a-unified-knowledge-graph-infrastructure/) on 7B nodes.`,
+ first:'One domain, a dozen entity types at most.',dn:'Absent.'},
+{id:'K4',n:['Text index'],x:290.5,y:390,w:130.5,h:48,call:'buy',day:'none',rd:'P11',
+ job:'Keeps documents, tickets and chats searchable in full, linked to the entities they mention.',
+ how:'Keyword plus vector search with reranking. Every chunk carries source version and permissions. Link chunks to entities; do not replace them with triples.',
+ opt:'Azure AI Search, OpenSearch, Vertex, pgvector, Elastic',
+ ev:`On fact lookup, reranked retrieval [matched the best graph method](https://arxiv.org/html/2506.05690v3) (60.9 against 60.1) in one benchmark.`,
+ first:'One document type with permissions intact.',dn:'Absent. The memory store runs without embeddings.'},
+{id:'K5',n:['Metrics layer'],x:429,y:390,w:130.5,h:48,call:'buy',day:'part',rd:'P3',
+ job:'One governed definition for each number, with the SQL to compute it.',
+ how:'Use what the data team already runs. Link metric definitions to ontology concepts. Keep an Ossie export to avoid lock-in. Use a metadata graph such as Neocarta to help agents find the right tables.',
+ opt:'dbt, Snowflake semantic views, Unity metric views, LookML; Neocarta (Labs) for discovery',
+ ev:`A 4 KB semantics document added [17 to 23 accuracy points](https://arxiv.org/abs/2604.25149) across three frontier models; accuracy still reached only about 68%. dbt’s [own test](https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026) shows 98% or more where data is well modelled.`,
+ first:'The 20 metrics the domain argues about.',dn:'A thin, safe query format with five aggregates. No named metrics.'},
+{id:'K6',n:['Context graph:','decisions'],x:567.5,y:390,w:130.5,h:48,call:'acc',day:'part',rd:'P6',
+ job:'Remembers decisions: the facts used, the rule and version applied, the exception, the approver and the outcome.',
+ how:'Write the record in the same step as the action. Attach the result later. Match precedent by the same failed rule, not by similar wording. Treat exceptions as non-reusable until a policy owner promotes them.',
+ opt:'Event table plus graph view; Neo4j’s demo as a starting schema',
+ ev:`Neo4j matches precedent by [failed policy rule](${L.n5}). Its demo schema has no policy version, approver or outcome. Forrester calls context graphs [a convergence, not an invention](https://www.forrester.com/blogs/context-graphs-are-a-convergence-not-an-invention/).`,
+ first:'One decision type with all fields captured.',dn:'Runs, approvals and verdicts are stored as rows. No links, evidence trail or precedent search.'},
+{id:'R1',n:['Parse by','source type'],x:152,y:510,w:102.8,h:52,call:'buy',day:'none',rd:'P1',
+ job:'Turns files, sheets, logs and threads into clean, located pieces.',
+ how:'Layout parsing for scans, formula graphs for Excel, templates for logs, whole threads for chat. Check completeness: long documents silently lose rows.',
+ opt:'Azure Document Intelligence, LlamaParse, Docling; xl-marinade for Excel; Drain3 and OpenTelemetry for logs',
+ ev:`On long documents one model’s recall fell [from 87.7 to 26.5](https://arxiv.org/pdf/2607.29677) while precision stayed near 84 (vendor-authored benchmark).`,
+ first:'One document type and one spreadsheet.',dn:'Absent.'},
+{id:'R2',n:['Extraction','ladder'],x:262.8,y:510,w:102.8,h:52,call:'acc',day:'none',rd:'P1',
+ job:'Pulls out facts with the cheapest method that works, and only then asks a model.',
+ how:'Patterns, catalogue check, system lookup, small model, large model, person. Models fill a closed schema and must quote the source. Cache by content and version.',
+ opt:'Regex, RapidFuzz, GLiNER2, small LLMs in batch, then larger ones',
+ ev:`Adapted from Netflix’s [entropy reduction ladder](${L.nf}), gated by a catalogue of 49,000 applications. No accuracy figures were published.`,
+ first:'Rungs 1 to 3 and one model rung for ten fields.',dn:'Absent.'},
+{id:'R3',n:['Identity','resolution'],x:373.6,y:510,w:102.8,h:52,call:'buy',day:'none',rd:'P4',
+ job:'Decides that “Acme Ltd” in ERP and “ACME Limited” in a contract are the same supplier.',
+ how:'Block, score, send only uncertain pairs to a model, cluster with guards. Store matches as reversible claims behind a stable ID. Never merge on embedding similarity alone. Buy the matcher; build only the reversible crosswalk between systems.',
+ opt:'Splink by default, Zingg on Spark, Senzing for real time, or the client’s MDM. Build the crosswalk on top',
+ ev:`LLM matching costs [$0.71 to $21.83 per 1,000 pairs](https://arxiv.org/html/2603.11051), so use it only on uncertain pairs. Neo4j’s [shadow graph](${L.n4}) links systems without copying them.`,
+ first:'Exact keys, then fuzzy, then review, for one entity type.',dn:'Absent.'},
+{id:'R4',n:['Validate and','quarantine'],x:484.4,y:510,w:102.8,h:52,call:'acc',day:'none',rd:'P1 P12',
+ job:'Stops bad claims before anyone trusts them.',
+ how:'Check shape, catalogue, quote-in-source, arithmetic and conflicts with approved facts. Anything uncertain goes to the certification desk. Agents cannot read quarantined claims.',
+ opt:'SHACL or JSON Schema, SQL checks, Great Expectations',
+ ev:`Validating in the loop cut inconsistent graphs [from 24 to 5](https://ceur-ws.org/Vol-4335/paper3.pdf) of 499 documents, at about 4.7 times the tokens. Overall extraction accuracy did not change, so treat this as a safety check.`,
+ first:'Five hard checks and a quarantine status.',dn:'Absent for facts. The same gate pattern exists for apps.'},
+{id:'R5',n:['Correlation','engine'],x:595.2,y:510,w:102.8,h:52,call:'acc',day:'none',rd:'P13',
+ job:'Links events from different systems into a likely cause chain, such as a price change, an order and a disputed invoice.',
+ how:'Turn events into one signal shape. Search for time-ordered chains using a reviewed table of cause pairs. Score each chain, and save it as a proposal with the records behind it, never as a conclusion.',
+ opt:'Own service over the graph and event log; process-mining tools for the event history',
+ ev:`Netflix’s [engine](${L.nf}) reads 13 signal types in a ten-minute window and drops chains scoring under 0.6. It publishes no accuracy results, and business processes run for weeks.`,
+ first:'None in the first pilot. Start in the second domain with four signal types.',dn:'Absent.'},
+{id:'R0',n:['Pipeline runtime'],x:152,y:570,w:546,h:38,call:'conf',day:'none',rd:'P5',
+ job:'Runs every step in order, recovers from failure, and avoids repeating work already done.',
+ how:'Run one enricher at a time for each item. Cache every output by content, model, prompt and ontology version. Wrap outside calls so a slow system never blocks a run. Set failed items aside and replay them.',
+ opt:'Temporal, Dagster or Airflow, with a versioned cache on object storage',
+ ev:`Netflix runs dozens of [enrichers one after another](${L.nf}): load the graph, add triples, save. It accepts slower runs to avoid race conditions, and treats outside calls as best effort.`,
+ first:'One ordered run with a cache and a safe restart.',dn:'Absent for knowledge. The event inbox and leases of its agent runtime are a useful pattern.'},
+{id:'C1',n:['Connectors and change capture'],x:152,y:680,w:269,h:46,call:'buy',day:'part',rd:'',
+ job:'Brings in rows, documents, events and their permissions, and notices when they change.',
+ how:'Change data capture for databases, webhooks plus nightly reconciliation for SaaS. Leave warehouse data in place. Check each vendor’s API terms for agent use.',
+ opt:'Debezium, Fivetran, Airbyte, Iceberg sharing, MCP servers, vendor-endorsed routes',
+ ev:`Tables without a primary key can emit [no update or delete events](https://debezium.io/documentation/reference/stable/connectors/postgresql.html), so reconcile. SAP restricts [agent use of its APIs](https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf).`,
+ first:'Two systems of record and one document store.',dn:'A demo database, a read-only Slack client and polling watches.'},
+{id:'C2',n:['Landing store'],x:429,y:680,w:269,h:46,call:'conf',day:'none',rd:'P5',
+ job:'A write-once copy of what arrived, with version, hash, permissions and personal-data labels. Only the erasure process may delete from it.',
+ how:'Skip anything whose hash has not changed. Keep the link from each source item to everything derived from it, so it can be erased or replayed.',
+ opt:'Object storage with Iceberg or Delta in the client’s tenant',
+ ev:`EU regulators flag [back-ups and proof of erasure](https://www.edpb.europa.eu/system/files/2026-02/edpb_cef-report_2025_right-to-erasure_en.pdf) as weak points. Take legal advice on retention.`,
+ first:'One bucket, a hash and a source version.',dn:'Absent.'},
+{id:'L1',n:['Flags, traces','and outcomes'],x:812,y:36,w:170,h:60,call:'conf',day:'part',rd:'P7',
+ job:'Collects the signals that something is missing, wrong or stale.',
+ how:'Give every agent a “flag a gap” tool. Capture human edits, overrides, failed checks and delayed results. Link each to the trace and the facts used.',
+ opt:'LangSmith, Langfuse, OpenTelemetry traces plus a small flag service',
+ ev:`LangChain makes [flagging a tool](${L.lkf}) for working agents. Uber’s “papercuts” loop filed [thousands in three months](${L.sk}) and fixed hundreds.`,
+ first:'A flag tool and thumbs-down with a reason.',dn:'Run history and app suggestions exist. No knowledge flags or outcomes.'},
+{id:'L2',n:['Curator agent'],x:812,y:142,w:170,h:60,call:'build',day:'none',rd:'P7',
+ job:'Groups signals, finds the cause, and drafts the smallest fix with evidence.',
+ how:'Runs in the background on sources, traces and flags. Routes by type: a fact, an alias, a rule gap, a skill change or an ontology change. It can only propose.',
+ opt:'Any agent framework; write through platform feedback APIs where they exist',
+ ev:`LangChain warns that letting working agents edit knowledge makes it [unruly and contradictory](${L.lkf}). Databricks already exposes [draft pages and a review queue](https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai) within its platform.`,
+ first:'Nightly run that drafts alias and missing-fact fixes.',dn:'Described in a report, not coded. A Lantern, its persistent agent, is a ready host.'},
+{id:'L3',n:['Evaluator'],x:812,y:248,w:170,h:60,call:'build',day:'part',rd:'P8',
+ job:'Tests whether a proposed change helps before anyone is asked to approve it.',
+ how:'Replay closed business cases with and without the change. Hard checks first, then a calibrated judge from a different model family. Report error margins and cost per case.',
+ opt:'Own replay harness; LangSmith, Braintrust or OpenEvals for plumbing',
+ ev:`Uber builds its benchmark from [1,075 real merged changes](${L.bench}) and treats gaps under about 0.07 as noise. Shopify raised judge agreement [from 0.02 to 0.61](https://shopify.engineering/building-production-ready-agentic-systems) against 0.69 between people.`,
+ first:'A replay harness and 150 closed cases with known outcomes.',dn:'Strong pre-publish gates and a judge. No replay set or calibration.'},
+{id:'L4',n:['Certification','desk'],x:812,y:354,w:170,h:60,call:'build',day:'part',rd:'P9',
+ job:'Where a named business owner approves, rejects or narrows a change, and releases a version.',
+ how:'Route by risk. Evidence first, verdict last. Batch by pattern. Show impact and tests. Every decision becomes a training label. Release with rollback.',
+ opt:'Own screen, or the client’s workflow tool',
+ ev:`A reviewer clears only about [50 to 145 facts an hour](https://arxiv.org/pdf/1907.09657) (derived), so people should approve rules and batches.`,
+ first:'One queue, two risk levels, one owner per domain.',dn:'The approval lifecycle is strong but covers three action types and one approver.'},
+{id:'G1',n:['Identity,','agent registry','and policy'],x:18,y:36,w:104,h:340,call:'conf',day:'part',rd:'P12',
+ job:'Decides who and what may read, act and approve. Applies to every block.',
+ how:'Register every agent with an owner, purpose, scope, budget and retirement date, and give it its own identity. Effective rights are the overlap of user and agent. Derived facts inherit the strictest label of their sources. Rules that must always hold live in a policy engine, not a prompt.',
+ opt:'Entra Agent ID, Okta, OpenFGA, OPA or Cedar, plus the client’s existing roles',
+ ev:`Uber’s apps [hold no credentials](${L.vibe}) and act as the person using them. Anthropic decides permissions [outside agent control](https://www.anthropic.com/institute/scaling-agents). EU high-risk duties for stand-alone systems now start [2 December 2027](https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today-102nedo).`,
+ first:'Single sign-on, per-agent identity and permission-trimmed retrieval.',dn:'Data access acts as the person, but sign-in is a development stub. App isolation is fixed locally, not yet released.'},
+{id:'G2',n:['Audit,','observability','and cost'],x:18,y:388,w:104,h:338,call:'conf',day:'part',rd:'P8',
+ job:'Shows what happened, how well, and what it cost. Applies to every block.',
+ how:'Track cost per resolved case with a quality signal beside it. Watch freshness lag, quarantine rate, review queue age and the share settled on cheap rungs. Keep kill switches for an agent, skill, tool and source.',
+ opt:'OpenTelemetry, the client’s monitoring stack, a model gateway with budgets',
+ ev:`Uber pairs [cost per outcome](${L.fac}) with a quality signal. In a Capgemini survey, nearly three in five large firms [overspent on AI](https://idm.net.au/article/0015877-agents-are-pushing-ai-token-bills-higher-capgemini), by 24% on average.`,
+ first:'A trace per run and cost per case.',dn:'Run log and audit table. No cost, metrics or tracing standard.'}
+];
+const by=Object.fromEntries(B.map(b=>[b.id,b]));const nm=id=>by[id].n.join(' ');
+
+const P=[
+['P8','Replay harness and baselines','now','Can closed business cases be replayed fairly, and how well do today’s process and a strong model with search do?','Freeze 150 or more closed cases. Score final state, policy compliance, confident errors and cost for arms 1 and 2.','Outcomes cannot be judged reliably. Then choose another process.'],
+['P11','Lift test: files against graph','pilot','Does certified knowledge help, and does it need a graph?','Run arms 3 and 4 on the same cases, split by question type.','Files match the graph on multi-hop cases. Then sell the certified loop without a graph.'],
+['P1','Extraction ladder for messy sources','now','How much can be settled without a model, per source type?','Measure precision, recall, completeness and cost at each rung for invoices and contracts first. Add Excel and chat during the pilot.','Platform-native extraction reaches the same quality for less.'],
+['P4','Identity crosswalk','now','Can we link entities across systems without copying them, and undo mistakes?','Compare Splink, the client’s MDM and a model on uncertain pairs only. Weight false merges heavily.','The client’s MDM already covers the needed entities.'],
+['P12','Knowledge-layer security','pilot','Can a planted document or approval change what agents do?','Seeded injections, cross-tenant canaries, inherited permissions, rollback by source.','Not optional. Scope may shrink, but this does not stop.'],
+['P5','Ledger, deletion and re-extraction','pilot','Can we prove that a deleted or changed source leaves no trace?','Delete 10% of a corpus and compare with a clean rebuild. Measure the cost of an ontology change.','The client accepts full rebuilds because the corpus is small.'],
+['P6','Decision traces and precedent','pilot','Does showing precedent improve decisions, or only make them consistent?','Compare rule-matched precedent, similarity search and none, scored on later outcomes.','No outcome gain. Keep the trace for audit only.'],
+['P7','Curator and promotion pipeline','pilot','What share of curator proposals survive testing and approval?','Track proposal precision, time from flag to fix, and repeat errors. Include a raw-trace baseline.','Review effort exceeds the errors prevented.'],
+['P9','Approval ergonomics','pilot','Which screen keeps reviewers accurate when the machine is wrong?','Evidence first against verdict first, with planted errors. Measure catch rate and time.','Differences are within noise after two rounds.'],
+['P2','Match and reconcile ontologies','later','Can we map client concepts to standards and across platforms reliably?','Match against FIBO, GS1 and gist modules, then reconcile two platforms’ definitions.','Clients settle on a single platform ontology.'],
+['P3','One model, many projections','later','Can one definition generate SHACL, graph types, Ossie, extraction schemas and tools?','Round-trip ten concepts through four targets and measure what is lost.','Platforms converge on one exchange format.'],
+['P10','Skills that know when they are stale','later','Does binding skills to concept versions catch drift before users do?','Change concepts on purpose. Compare detection with test suites alone.','Tests alone catch the same drift.'],
+['P13','Cause chains for slow processes','later','Do time and severity scores work when events are weeks apart, not minutes?','Find the known cause in closed cases, and rank true chains above false ones on cases held back.','Simple rules on the case history find the same causes.']];
+const ph={now:'Before the first pilot',pilot:'During the first pilot',later:'From the second domain'};
+
+const F=[
+['A messy contract arrives',[['C1','The document store sends a change event. The file comes in with its permissions.'],['C2','The file is stored unchanged. Its hash is new, so work continues.'],['R0','The pipeline starts the steps in order. Anything already cached is reused.'],['R1','Layout parsing finds sections, tables and clauses, each with a page position.'],['R2','Patterns find dates and the company number. A small model fills ten contract fields and quotes each source line.'],['R3','“Acme Limited (UK)” matches a supplier in ERP on company number.'],['R4','Nine fields pass. The price cap conflicts with an approved fact, so it is quarantined.'],['L4','The contract owner sees both versions with evidence, and approves the newer signed one.'],['K2','The approved claim is recorded. The old one is closed, not deleted.'],['K3','The graph gains “contract C-7 caps price for PO-9”. The full text goes to the text index.']]],
+['An agent resolves an invoice',[['A1','Invoice INV-123 fails matching and wakes the agent.'],['G1','The agent gets its own identity, limited to the accounts-payable scope.'],['A2','It loads the “resolve price mismatch” skill, whose concepts are current.'],['S1','It asks for the supplier, order, contract cap and related emails, and gets approved facts with citations.'],['K5','The metrics layer supplies the governed overcharge figure: €800, or 8%.'],['K6','It finds two past cases that failed the same rule under the same policy version.'],['A4','The amount needs a person. The approver sees the evidence and the exact action.'],['S2','After approval, the gateway posts the credit request to ERP.'],['K6','The decision, rule version, evidence and approver are saved in the same step.'],['L1','Three weeks later the supplier’s response is attached as the outcome.']]],
+['The flywheel turns',[['L1','Four agents flag the same supplier name as unknown.'],['L2','The curator groups the flags, checks the vendor master and drafts one alias.'],['L3','The closed cases are replayed. Nine improve and none get worse.'],['L4','The owner approves the pattern, not four separate rows.'],['K2','The alias is recorded as an approved claim with rollback, and the supplier catalogue is rebuilt from it.'],['R2','Next time the catalogue rung settles it, with no model call.'],['G2','The share settled on cheap rungs goes up, and cost per case goes down.']]],
+['A definition changes',[['K1','Finance proposes a new meaning of three-way match (invoice, order and goods receipt agree). Version 4 is saved as a draft.'],['K7','The mappings show which tables and fields feed the concept.'],['K8','The compiler regenerates the validation rules and extraction forms. During the pilot this is done by hand.'],['A2','Two skills pinned to version 3 are found and marked as affected.'],['K5','The match-rate metric that uses the concept is listed too.'],['R0','Only document types that use the concept are re-run in a test copy, from cached text.'],['L3','Linked tests run against the draft.'],['L4','The process owner approves the definition, skills and metric together, and version 4 goes live.'],['S2','Any skill still pinned to version 3 is now blocked from writing. Reads show a warning.'],['G2','The audit log shows which past decisions used the old definition.']]],
+['A cause is traced',[['C1','A contract amendment, an order, an approval email and an invoice arrive on different days.'],['R3','All four are linked to the same supplier and order.'],['R5','The engine finds a chain: the price cap changed, the order went out at the old price, the invoice failed matching. It scores the chain.'],['R4','The chain is kept as a proposal with the records behind it. Agents cannot read it as fact.'],['L4','The process owner checks the evidence and confirms the cause.'],['K2','The confirmed cause is recorded as an approved claim.'],['L2','The same chain appears in later cases, so the curator proposes a detection rule.'],['L3','The rule is tested on cases it has not seen.'],['R5','After approval, the next order at an old price is flagged before the invoice arrives.']]],
+['A person asks to be erased',[['C1','The request arrives and the person is matched to source records.'],['C2','The landing store lists everything derived from those records. The raw copies are then deleted, or their encryption keys destroyed.'],['K2','Claims supported only by those records are purged, not just superseded.'],['K4','Text chunks and embeddings are removed. The graph is rebuilt for the affected entities.'],['A3','Agent memories and summaries that mention the person are removed too.'],['L1','Traces, flags and replay cases that mention the person are redacted.'],['K6','Decision records are redacted under the retention rule agreed with legal.'],['G2','A deletion receipt shows what was removed and when.']]]];
+
+const PN={"C1": 7, "C2": 6, "R0": 9, "R1": 7, "R2": 10, "R3": 11, "R4": 8, "R5": 6, "K1": 14, "K7": 7, "K8": 10, "K2": 7, "K3": 7, "K4": 4, "K5": 3, "K6": 4, "S1": 7, "S2": 6, "A1": 5, "A2": 5, "A3": 3, "A4": 3, "L1": 2, "L2": 4, "L3": 8, "L4": 6, "G1": 6, "G2": 5};
+const M={call:{t:'Build or buy',f:b=>({build:'red',acc:'acc',conf:'out',buy:'grey'})[b.call],l:[['red','Build: the core of the offering'],['acc','Build: reusable accelerator'],['out','Configure: the client has it, you set it up'],['grey','Buy or adopt']]},
+ rd:{t:'R&D priority',f:b=>{const p=P.filter(x=>b.rd.includes(x[0])&&b.rd.split(' ').includes(x[0])).map(x=>x[2]);return p.includes('now')?'red':p.includes('pilot')?'ink':p.includes('later')?'grey':'dash'},l:[['red','Before the first pilot'],['ink','During the pilot'],['grey','From the second domain'],['dash','No R&D needed']],n:'Shows when the open research question is tackled, not when the block is built.'},
+ day:{t:'Daybreak today',f:b=>({have:'ink',part:'grey',none:'dash'})[b.day],l:[['ink','Working in code'],['grey','Partial'],['dash','Not there yet']]}};
+let mode='call',flow=-1,step=0,sel='K2',prog=null;
+
+const plane=(x,y,w,h,t)=>`<rect class="pl" x="${x}" y="${y}" width="${w}" height="${h}"/><text class="pt" x="${x+8}" y="${y+17}">${t}</text>`;
+const ar=(d,l,x,y,a='start')=>`<path class="ar" d="${d}" marker-end="url(#ah)"/>`+(l?l.split('|').map((s,i)=>`<text class="al" text-anchor="${a}" x="${x}" y="${y+i*15}">${s}</text>`).join(''):'');
+const svg0=`<svg viewBox="0 0 1000 826" role="group" aria-label="Reference architecture: six planes from sources up to agents, with an improvement loop on the right returning certified changes to the trusted knowledge plane"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>`
++plane(10,10,120,724,'Control')+plane(144,10,562,90,'Agents and people')+plane(144,138,562,78,'Serve')+plane(144,258,562,188,'Trusted knowledge')+plane(144,484,562,132,'Refine')+plane(144,654,562,80,'Connect')+plane(802,10,190,412,'Improvement loop')
++['Warehouses','SaaS apps','Documents','Excel','Chat, email','Logs, traces'].map((s,i)=>`<text class="al" text-anchor="middle" x="${191+i*93.5}" y="783">${s}</text><path d="M${149+i*93.5} 765h84v28h-84z" style="fill:none;stroke:var(--soft)"/>`).join('')
++ar('M430 763V736','rows, files, events',438,754)+ar('M430 653V618','changed items only',438,640)+ar('M430 483V448','claims with evidence',438,470)+ar('M230 448V482','rules, schemas',238,470)+ar('M430 257V218','approved facts, citations',438,242)+ar('M430 137V102','context and tools',438,124)
++ar('M706 66H800','signals',726,58)+ar('M897 96V140','gaps',904,124)+ar('M897 202V246','proposal',904,230)+ar('M897 308V352','test results',904,336)+ar('M802 384H708','released|versions',722,356)+ar('M698 536H897V416','uncertain items',720,528)+'<text class="pt" x="152" y="816">Sources, left where they are whenever possible</text>'
++'<g id="bl"></g></svg>';
+$('svgbox').innerHTML=svg0;
+
+function draw(){
+ const inF=flow>=0?F[flow][1].map(s=>s[0]):null;
+ $('bl').innerHTML=B.map(b=>{const h=b.h,cur=flow>=0?F[flow][1][step][0]===b.id:!prog&&sel===b.id,dim=flow>=0?!inF.includes(b.id):prog&&!b.rd.split(' ').includes(prog);
+  return `<g class="b ${M[mode].f(b)}${cur?' on':''}${dim?' dim':''}" data-id="${b.id}" tabindex="0" role="button" aria-pressed="${cur}" aria-label="${b.n.join(' ')}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${h}"/>`+b.n.map((t,i)=>`<text text-anchor="middle" x="${b.x+b.w/2}" y="${b.y+h/2+5+(i-(b.n.length-1)/2)*16}">${t}</text>`).join('')+'</g>'}).join('');
+ $('leg').innerHTML=M[mode].l.map(l=>`<span><i class="f-${l[0]}"></i>${l[1]}</span>`).join('')+(M[mode].n?`<span>${M[mode].n}</span>`:'');
+ document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+ document.querySelectorAll('#flows button').forEach((b,i)=>b.setAttribute('aria-pressed',i===flow));
+ if(flow>=0){const s=F[flow][1];$('panel').innerHTML=`<h3>${F[flow][0]}</h3><p><b>Step ${step+1} of ${s.length}: ${nm(s[step][0])}</b></p><p style="font-size:17px">${s[step][1]}</p><div class="row"><button id="pv" ${step?'':'disabled'}>Previous</button><button id="nx" ${step<s.length-1?'':'disabled'}>Next</button><button id="cl">Close flow</button></div><ol>${s.map((x,i)=>`<li ${i===step?'aria-current="step"':''} style="${i===step?'font-weight:700':''}">${nm(x[0])}</li>`).join('')}</ol><p class="tag">Invented example.</p>`;
+  $('pv').onclick=()=>{step--;draw();($('pv').disabled?$('nx'):$('pv')).focus()};$('nx').onclick=()=>{step++;draw();($('nx').disabled?$('pv'):$('nx')).focus()};$('cl').onclick=()=>{sel=s[step][0];flow=-1;draw()};return}
+ if(prog){const p=P.find(x=>x[0]===prog);$('panel').innerHTML=`<h3>${p[1]}</h3><p><b>${ph[p[2]]}</b></p><dl><dt>Question</dt><dd>${p[3]}</dd><dt>Test</dt><dd>${p[4]}</dd><dt>Stop if</dt><dd>${p[5]}</dd></dl><div class="row" style="margin-top:16px"><button id="cl">Show all blocks</button></div>`;$('cl').onclick=()=>{prog=null;mode='call';draw()};return}
+ const b=by[sel];
+ $('panel').innerHTML=`<h3>${b.n.join(' ')}</h3><p>${b.job}</p><dl><dt>How to build it</dt><dd>${m(b.how)}</dd><dt>${({build:'Build (core)',acc:'Build (accelerator)',conf:'Configure',buy:'Buy or adopt'})[b.call]}. Options</dt><dd>${b.opt}</dd><dt>Evidence</dt><dd>${m(b.ev)}</dd><dt>First version</dt><dd>${b.first}</dd><dt>Daybreak today</dt><dd>${b.dn}</dd><dt>Broken down</dt><dd><a href="https://claude.ai/artifact/PNfUwoBbtNjmXPMpE5yxBJ#${b.id}">${PN[b.id]} parts in the component breakdown</a></dd>${b.rd?`<dt>R&amp;D</dt><dd>${b.rd.split(' ').map(i=>P.find(x=>x[0]===i)[1]).join('; ')}</dd>`:''}</dl>`;
+}
+$('modes').insertAdjacentHTML('beforeend',Object.entries(M).map(([k,v])=>`<button data-m="${k}">${v.t.replace('&','&amp;')}</button>`).join(''));
+$('flows').insertAdjacentHTML('beforeend',F.map(f=>`<button>${f[0]}</button>`).join(''));
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw()});
+document.querySelectorAll('#flows button').forEach((b,i)=>b.onclick=()=>{flow=flow===i?-1:i;step=0;prog=null;draw()});
+const pickB=e=>{const g=e.target.closest('.b');if(!g)return;sel=g.dataset.id;flow=-1;prog=null;draw();document.querySelector(`[data-id="${sel}"]`).focus({preventScroll:true});if(innerWidth<1081)$('panel').scrollIntoView({block:'nearest'})};
+$('svgbox').onclick=pickB;$('svgbox').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickB(e)}};
+draw();
+
+/* ---------- concept example ---------- */
+const N=[['dec','Decision D-41','Dispute 8% over cap',30,20],['pol','Policy AP-07, version 5','Over cap needs approval',30,120],['out','Outcome','Credit received, 21 days',30,220],['inv','Invoice INV-123','€10,800',330,120],['po','Order PO-9','€10,000',330,220],['sup','Supplier Acme Ltd','ID S-88121',630,120],['con','Contract C-7','Price cap clause 4.2',630,220],['cls','Concept: Invoice','settles an Order',330,20],['tax','Type: Contract','MSA, then SOW',630,20],['txt','Full contract text','Searchable, linked',630,320],['met','Metric: leakage','Paid above cap ÷ spend',330,320],['mem','Agent memory','This case, this user',30,320]];
+const E=[['dec','inv'],['dec','pol'],['dec','out'],['inv','po'],['inv','sup'],['po','con'],['sup','con'],['cls','inv'],['tax','con'],['con','txt'],['po','met'],['mem','out']];
+const T=[['Ontology and taxonomy','cls tax','What kinds of things exist and how they relate. “An Invoice settles an Order” is a rule about all invoices. A taxonomy is the simpler part: a tree of types.'],
+['Knowledge graph','inv po sup con','The actual things and how they connect: this invoice settles this order, from this supplier, under this contract.'],
+['Semantic layer','met','How to calculate a number so that everyone gets the same answer. It covers metrics, not documents.'],
+['Text and vector store','txt','The full wording, kept searchable. The graph points to it and does not replace it.'],
+['Context graph','dec pol out inv','What was decided, under which version of which rule, by whom, and how it turned out. Foundation Capital [popularised the term](https://foundationcapital.com/context-graphs-ais-trillion-dollar-opportunity/) in December 2025 in this sense. Graphiti uses it for [time-aware facts](https://github.com/getzep/graphiti), and Neo4j Labs for [all agent memory](https://neo4j.com/blog/genai/introducing-create-context-graph/). State your definition in every proposal.'],
+['Agent memory','mem dec','What one agent carries forward: the conversation, durable facts about the user, and past runs. A finished decision belongs to the context graph and serves as memory later.'],
+['GraphRAG','inv po con txt','A retrieval method, not a store: start at the invoice, follow links to the contract, return the clause. It uses the graph and the text together.'],
+['Company brain','cls tax inv po sup con txt met dec pol out','The whole maintained asset, seen as one thing. It is a 2026 market label rather than a technology, covering at least [six product types](https://www.revos.ai/blog/company-brain).'],
+['Knowledge factory','','The process around the picture, not a box in it: collect, refine, certify, serve, learn. The brain is what you have; the factory is how it stays right. See the building blocks above.']];
+let term=4;
+function inv(){const hit=T[term][1].split(' ');const p=Object.fromEntries(N.map(n=>[n[0],n]));
+ const c=(a,b)=>{const[x1,y1,x2,y2]=[a[3]+120,a[4]+29,b[3]+120,b[4]+29];return`M${x1} ${y1}L${x2} ${y2}`};
+ $('inv').innerHTML='<svg viewBox="0 0 900 396" role="img" aria-label="Worked example linking an invoice, order, supplier, contract, policy, decision and outcome, with the selected term highlighted">'+E.map(e=>`<path class="e${hit.includes(e[0])&&hit.includes(e[1])?' hit':''}" d="${c(p[e[0]],p[e[1]])}"/>`).join('')+N.map(n=>`<g class="n${hit.includes(n[0])?' hit':''}"><rect x="${n[3]}" y="${n[4]}" width="240" height="58"/><text class="t" x="${n[3]+12}" y="${n[4]+24}">${n[1]}</text><text x="${n[3]+12}" y="${n[4]+44}">${n[2]}</text></g>`).join('')+'</svg>';
+ $('termout').innerHTML=`<h3>${T[term][0]}</h3><p style="margin:0">${m(T[term][2])}</p>`;
+ document.querySelectorAll('#terms button').forEach((b,i)=>b.setAttribute('aria-pressed',i===term))}
+$('terms').innerHTML=T.map(t=>`<button>${t[0]}</button>`).join('');document.querySelectorAll('#terms button').forEach((b,i)=>b.onclick=()=>{term=i;inv()});inv();
+
+/* ---------- industry ---------- */
+$('figs').innerHTML=[['8 to 1','Agents running at once per employee at Anthropic in October 2026: about 43,000 against 5,300. [Self-reported](https://www.anthropic.com/institute/scaling-agents) by an AI lab.'],['8.1x','Output tokens per user at OpenAI’s top 10% of firms against typical firms, up from 4.9x in May. It [measures usage](https://openai.com/index/enterprise-ai-in-2027/), not value.'],['37%','Of firms see any profit impact from AI, about flat, while scaling of agents at large firms rose from 27% to 40%. [McKinsey survey](https://diginomica.com/were-road-roi-mckinseys-verdict-ai-2026), self-reported.'],['69%','Of firms running agents traced a wrong answer to bad business context within six months. [Small, self-selected survey](https://venturebeat.com/vb-pulse-agentic-context-layers-report-september-2026), n=109.']].map(f=>`<div><b>${f[0]}</b><p>${m(f[1])}</p></div>`).join('');
+tbl('t-ind',['Organisation','What they built','What to copy','Caveat'],[
+['Uber',`An engineering knowledge graph, which Uber calls its AI Context Graph, of 24M nodes and 80M edges from 30+ systems, 5,000+ skills, an MCP gateway and 30,000+ employee-built apps ([factory](${L.fac}), [skills](${L.sk}), [apps](${L.vibe}))`,'Machines propose, a named owner enables, and everything is versioned','Does not say how the graph is modelled, refreshed or tested. Self-reported'],
+['Netflix',`An RDF graph for [observability](${L.nf}), and [UDA](${L.uda}), which models a concept once and generates schemas from it`,'Closed vocabularies, a catalogue gate, ontology as code','No accuracy, cost or time-to-resolve results'],
+['Anthropic','43,000 concurrent agents with identity and outbound controls [outside the agent](https://www.anthropic.com/institute/scaling-agents)','Traceable identity; agents checking agents','An AI lab doing mostly software and research. Some agent teams built their own bureaucracy'],
+['LangChain',`A [knowledge factory](${L.lkf}) of flags, curator and storage, plus [persistent agents](${L.lpa})`,'Start with one recurring workflow; working agents flag but do not edit','Vendor. No approval or evaluation gate for knowledge'],
+['Databricks','[Unity Ontology](https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai), 16 Dec 2026: learned and governed knowledge, review queue, RDF and OWL exchange','Write into it; do not rebuild it','Its 91% against 45% and 58% benchmark is vendor-run'],
+['AWS','[AWS Context](https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation), available since 1 Dec 2026 with free graph storage for AWS sources. BBVA reports agent accuracy up from 54% to 89%','Let people correct the graph, then measure agents again','Early testing, sample size not given. It maps data sources and does not record decisions. The ontology part is in preview'],
+['Neo4j',`A five-part [knowledge layer](https://neo4j.com/blog/agentic-ai/build-a-knowledge-layer-give-your-ai-agents-the-shared-context-to-succeed/) with [demo code](https://github.com/neo4j-product-examples/knowledge-layer-demo)`,'The identity “shadow graph”, and precedent matched by failed rule','[Context Engine](https://neo4j.com/blog/news/neo4j-context-engine/) is in private preview; [Neocarta](https://neo4j.com/blog/genai/build-a-semantic-layer-from-gcp-with-neocarta/) and [Create Context Graph](https://neo4j.com/blog/genai/introducing-create-context-graph/) are Labs projects with community support only'],
+['NVIDIA','[auto-ontology](https://github.com/NVIDIA/auto-ontology), an open-source generator for structured data','The model proposes joins and SQL confirms them','Not RDF or OWL, and no unstructured data yet'],
+['Stripe','Compliance reviews where agents research and [people answer](https://aws.amazon.com/blogs/machine-learning/production-grade-ai-agents-for-financial-compliance-lessons-from-stripe/). Median handling time down 26%','Split a review into small questions and test each one','Self-reported, in a joint vendor post'],
+['Ramp','Expense approvals, over 65% [handled fully by the agent](https://engineering.ramp.com/post/how-to-build-agents-users-can-trust)','Keep fixed rules outside the model, and let the customer set the level of autonomy','Self-reported, vendor']]);
+
+/* ---------- rdf / lpg ---------- */
+tbl('t-rdf',['Aspect','RDF family','Property graph (LPG)'],[
+['What it is','Facts as subject, predicate, object. W3C standards: RDF, OWL, SHACL, SPARQL, SKOS','Nodes and relationships that both carry properties. Cypher, and the ISO standard GQL'],
+['Strongest at','Global identity, exchange between organisations, portable validation, formal inference','Paths, graph algorithms, developer speed, agent and decision data'],
+['Weakest at','Returning paths, tooling for modular teams, smaller talent pool','Portability, shared meaning across systems, inference'],
+['Facts about facts','Named graphs today; native support arrives with RDF 1.2, which is not final','Built in: properties on relationships'],
+['Validation','[SHACL](https://www.w3.org/TR/shacl/), reusable across engines','Neo4j [GRAPH TYPE](https://neo4j.com/docs/cypher-manual/25/deprecations-additions-removals-compatibility/), available since 2026.06, engine-specific'],
+['LLM writes queries','SPARQL: 3% with no examples, 76% with retrieved examples','Cypher: 34% with no examples, 78% with retrieved examples. [Independent test](https://arxiv.org/pdf/2411.05521), 2024 models'],
+['Typical engines','GraphDB, Stardog, Neptune, Jena, QLever, Ontop (virtual)','Neo4j, Neptune, Memgraph, TigerGraph, FalkorDB, Spanner Graph'],
+['Use it when','Regulated vocabularies, partners, long-lived identifiers','Deep traversal, context graph, app teams own it']]);
+tbl('t-neo',['Part','Idea','Block here','Status'],[
+['[1. Shared context](https://neo4j.com/blog/agentic-ai/build-a-knowledge-layer-give-your-ai-agents-the-shared-context-to-succeed/)','Ontology, data and memory as one layer between agents and systems','Context service','Pattern'],
+[`[2. Ontology](${L.n2})`,'A map of data products and entities that the agent reads before it queries','Ontology registry','Pattern'],
+['[3. Existing data](https://neo4j.com/blog/graph-database/build-a-knowledge-layer-turn-your-existing-data-into-context/)','Extract entities from documents; query warehouse tables as a graph without copying','Parsing, mappings, knowledge graph','Both products generally available'],
+[`[4. Connect sources](${L.n4})`,'A small “shadow” graph links the same customer across systems','Identity resolution','Multi-source support in the Aura cloud listed as coming. Verify first'],
+[`[5. Precedent](${L.n5})`,'Find past decisions that failed the same policy rule','Context graph','Demo with seven synthetic decisions']]);
+$('t-neo').insertAdjacentHTML('beforeend',m('<p>Neo4j’s [Context Engine](https://neo4j.com/blog/news/neo4j-context-engine/) packages these ideas in six layers: business process, domain, data products, physical systems, tools, and runtime knowledge. It is the closest product to a whole knowledge factory, but it is in private preview. [Create Context Graph](https://neo4j.com/blog/genai/introducing-create-context-graph/) scaffolds a demo app with all three memory types. [Neocarta](https://neo4j.com/blog/genai/build-a-semantic-layer-from-gcp-with-neocarta/) maps tables, glossary terms and past queries so that agents pick the right data; it does not calculate metrics.</p>'));
+tbl('t-glo',['Term','Meaning here'],[['Claim','One statement with its source, dates, confidence and status. An approved claim is treated as a fact'],['Certified','Approved by a named business owner'],['MCP','Model Context Protocol, the common way for agents to reach tools and data'],['SKILL.md','An open file format for packaging how to do a task'],['OWL','The W3C language for formal ontologies that allow inference'],['SHACL','The W3C language for checking that data follows the rules'],['SKOS','The W3C vocabulary for taxonomies and glossaries'],['GQL','The ISO query language for property graphs'],['Apache Ossie','A shared file format for metric definitions, formerly Open Semantic Interchange'],['MDM','Master data management: the client’s existing system for clean customer or supplier records'],['Multi-hop','A question that needs several links followed, such as invoice to order to contract'],['Three-way match','Checking that an invoice, its order and the goods receipt agree'],['Lantern','Daybreak’s name for a persistent agent']]);
+const Q=[['x','Data is exchanged with partners or regulators','rdf'],['i','Formal inference or classification is needed','rdf'],['d','Questions cross four or more hops, or need graph algorithms','lpg'],['a','Agents need decision history and memory','lpg'],['q','Most questions are about governed numbers','sem'],['c','Source data may not be copied','virt'],['s','One team, shallow links, early stage','pg'],['t','Most questions look up facts in documents','txt']];
+const R={rdf:['RDF with SHACL','for the shared model and exchange'],lpg:['A property graph','for traversal, decisions and agent context'],sem:['The client’s metrics layer','for numbers; no graph store needed for these'],virt:['A virtual graph','such as Ontop or Neo4j Virtual Graph, querying data in place'],pg:['Postgres with pgvector','and recursive queries; move to a graph engine when depth or load demands it'],txt:['Hybrid text search with reranking','adding a graph only for multi-hop questions']};
+$('chk').innerHTML=Q.map((q,i)=>`<label><input type="checkbox" id="q-${q[0]}"${i===0||i===3?' checked':''}>${q[1]}</label>`).join('');
+function pick(){const on=Q.filter(q=>$('q-'+q[0]).checked).map(q=>q[2]);const u=[...new Set(on)];let h;
+ if(!u.length)h='<h3>Start without a graph</h3><p>Nothing ticked calls for one. Use SQL and document search, and revisit when a question needs several systems joined.</p>';
+ else{const deep=$('q-d').checked,clash=u.includes('pg')&&u.includes('lpg');const list=clash?u.filter(x=>x!==(deep?'pg':'lpg')):u;const both=list.includes('rdf')&&list.includes('lpg');
+ h=`<h3>${both?'A hybrid: shared model in RDF, working graph in LPG':list.length>1?'Combine '+(list.length===2?'two':'several')+' stores':R[list[0]][0]}</h3><ul>${list.map(k=>`<li><b>${R[k][0]}</b> ${R[k][1]}.</li>`).join('')}</ul>`+(both?'<p>Neptune and the neosemantics plugin can bridge the two. This research found no public case of this hybrid with measured costs, so prove it on one domain.</p>':'')+($('q-i').checked?'<p>SHACL only validates. For inference, add a small OWL profile or a rules engine.</p>':'')+(clash&&deep?'<p>These answers conflict: shallow links suit Postgres, but deep traversal needs a graph engine. The deeper need wins here.</p>':clash?'<p>The shallow, early-stage case points to Postgres first, even with decision history ahead. Keep stable identifiers so that moving later is cheap.</p>':'')}
+ $('pick').innerHTML=h}
+$('chk').onchange=pick;pick();
+$('stale').innerHTML=['PostgreSQL 19 does **not** include graph queries. The feature was [reverted](https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=b1f106c80cbeb18d3a0219994d98a51a6eca8ede) in September 2026.','Kuzu was [archived](https://github.com/kuzudb/kuzu) in October 2025. [LadybugDB](https://github.com/LadybugDB/ladybug) is an active fork.','RDF 1.2 is a [Candidate Recommendation](https://www.w3.org/TR/rdf12-concepts/) draft; SPARQL 1.2 and SHACL 1.2 are Working Drafts. Build on the 1.1 generation.','Open Semantic Interchange is now [Apache Ossie](https://github.com/apache/ossie) (incubating), a draft format for exchanging metrics.'].map(s=>`<li>${m(s)}</li>`).join('');
+$('users').innerHTML=[`**RDF:** Netflix and [SAP](https://ceur-ws.org/Vol-4348/paper9.pdf), which runs hundreds of millions of triples. Netflix hides RDF from domain teams.`,'**LPG:** [Airbnb](https://airbnb.tech/infrastructure/scaling-airbnbs-identity-graph-with-a-unified-knowledge-graph-infrastructure/), with about 7B nodes and 11B edges.','**Neither:** NVIDIA auto-ontology uses Postgres with pgvector.','**Rule of thumb for Postgres:** fits in one machine’s memory, under three to four hops, modest load ([Capital One Software](https://capitalonesoftware.com/blog/graph-database-evaluation), a vendor).'].map(s=>`<li>${m(s)}</li>`).join('');
+
+/* ---------- ontology ---------- */
+const st=(id,a)=>$(id).innerHTML=a.map(s=>`<li><b>${s[0]}</b>${m(s[1])}</li>`).join('');
+st('onto',[['Ask','Collect 20 to 50 real questions the business needs answered. They set the scope and become the tests.'],['Reuse','If a regulator or industry body already defines it, take the slice you need and keep its identifiers.'],['Extend','Add your own terms beside the standard, mapped to it. Never edit the upstream ones.'],['Draft','For what is left, let models propose from schemas, queries and documents. Confirm with data checks.'],['Certify','A named owner approves new classes, merges, metrics and policy terms. Low-risk items pass automatically.'],['Stop','If no question or task needs a concept, leave it out.']]);
+tbl('t-std',['Domain','Start from'],[['Any client','SKOS, PROV-O, DCAT, W3C ORG; gist as a light upper model'],['Finance','[FIBO](https://github.com/edmcouncil/fibo), MIT licence. About 2,446 classes, so take a slice'],['Health','SNOMED CT (licence varies by country), ICD-11, FHIR, RxNorm, MedDRA'],['Supply chain','GS1 EPCIS for events, SCOR for process, PROV for provenance'],['Web and commerce','schema.org; its share-alike licence needs legal review'],['Agent traces','OpenTelemetry GenAI conventions, still in development']]);
+$('t-std').insertAdjacentHTML('beforeend',m('<p>Neo4j’s [field guide](https://medium.com/neo4j/the-ontologies-you-shouldnt-build-yourself-a-field-guide-for-knowledge-graph-builders-7088dab7c37c) reaches the same answer: take a curated slice, extend it where your domain is special, and keep the standard’s identifiers. Its warning is that slices go stale unless someone maintains them, and that a subtly wrong mapping is worse than none.</p>'));
+
+/* ---------- messy ---------- */
+$('bars').innerHTML=[['Triples only',51],['Triples plus text',54.6],['Plain text retrieval',65.8],['HippoRAG 2',69.9],['Community GraphRAG, local',71.2],['Text and graph combined',77.6,1]].map(b=>`<div class="bar${b[2]?' hi':''}"><span>${b[0]}</span><div><i style="width:${b[1]*.85}%"></i><b>${b[1].toFixed(1)}</b></div></div>`).join('');
+tbl('t-src',['Source','How to read it','What enters the graph','Where a model helps'],[
+['Relational, Snowflake','Read the schema, keys and query logs. Map by rule and leave data in place','Master entities, keys, links, metric definitions','Drafting mappings and column descriptions'],
+['Salesforce, Jira, ServiceNow','Connector, change events, nightly reconciliation','Accounts, cases, owners, links, permissions','Free-text fields only'],
+['Confluence, SharePoint','Incremental sync, split by section, keep permissions','Page, owner, links, entities mentioned','Finding definitions, policies, decisions'],
+['Siebel and other legacy','Database-level change capture or scheduled extract. No published pattern found; engineering judgement','As relational','Decoding cryptic columns and codes'],
+['Contracts, policies','Layout parse, then small schemas per clause type, with quotes','Parties, dates, obligations, clauses','Yes, in several narrow passes'],
+['Invoices, purchase orders','EDI or XML first, then a prebuilt model. Check the arithmetic','Header, lines, matches','Exceptions only'],
+['Excel','Extract the formula graph ([xl-marinade](https://pypi.org/project/xl-marinade/)); group repeated formulas','Named inputs, outputs, formula families. Not every cell','Explaining what a calculation means'],
+['Chat and email','Group by thread and filter for relevance first','Decisions, owners, what replaced what','Yes, after filtering. Slack [limits](https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps) non-Marketplace apps'],
+['Logs and traces','Template the lines (Drain3) and use OpenTelemetry identity. Raw data stays in the log store','Services, dependencies, incidents','Naming each new template once']]);
+tbl('t-lad',['Rung','Tools','Accept when','Otherwise'],[
+['Skip','Content hash, relevance filter','Nothing changed, or out of scope','Continue'],
+['Patterns','Regex, dictionaries, check digits, parsers','Format and checksum are valid','Candidate needs checking'],
+['Catalogue','Exact key, then RapidFuzz against a master list','One clear match','Several or none'],
+['System lookup','API or SQL to the system of record','Attributes agree','Conflict'],
+['Statistical match','Splink; embeddings to suggest candidates only','Above the upper threshold','Uncertain middle band'],
+['Small model','GLiNER2 or a tuned classifier, on CPU','Calibrated score passes for this class','Low score or unseen class'],
+['Large model','Closed schema, quote required, batch','Shape, quote and cross-checks pass','Checks fail, or two passes disagree'],
+['Correlate','Score links between events by time, shared entities and known causes','Score passes; stored as a proposal with evidence','Leave unlinked'],
+['Person','Certification desk','Decision recorded, and reused as a label','']]);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+function calc(){const v=i=>Math.max(0,+$(i).value||0),d=v('c-docs'),pg=v('c-pages'),[pi,po]=$('c-model').value.split(',').map(Number),rt=Math.min(100,v('c-rate')),ly=Math.min(100,v('c-lay'));
+ const ext=d*((pg*600+1500)*pi+600*po)/1e6,lay=d*pg*ly/100/1000*10,n=d*v('c-facts')*rt/100,hrs=n*v('c-sec')/3600,rev=hrs*v('c-hour'),gr=d*pg*600*(9.6*pi+2.1*po)/1e6;
+ const r=[['One extraction pass',ext],['Layout parsing',lay],['Human review',rev],['For comparison: full GraphRAG index',gr]],mx=Math.max(1,...r.map(x=>x[1])),top=r.slice(0,3).reduce((a,b)=>b[1]>a[1]?b:a)[0];
+ $('cout').innerHTML=`<p class="lead"><b>${usd(ext+lay+rev)} a month to run</b>, with ${Math.round(hrs).toLocaleString('en-US')} hours of review. This leaves out build, platform and stewardship staff.${ext+lay+rev>0?` Largest cost: ${top.toLowerCase()}.`:''}</p>`+r.map(x=>`<div class="bar${x[0]===top?' hi':''}"><span>${x[0]}</span><div><i style="width:${x[1]/mx*76}%"></i><b>${usd(x[1])}</b></div></div>`).join('')}
+$('calc').oninput=calc;$('calc').onchange=()=>{for(const i of['c-rate','c-lay'])if(+$(i).value>100)$(i).value=100;calc()};calc();
+
+/* ---------- curator ---------- */
+st('cur',[['Flag','A working agent or person reports a gap, linked to the trace.'],['Group','The curator clusters signals and finds the cause: missing fact, wrong fact, bad retrieval, misleading skill or tool failure.'],['Propose','It drafts the smallest change, with evidence and a risk level.'],['Test','The evaluator replays closed cases with and without the change.'],['Certify','The owner sees evidence, tests and impact, then decides.'],['Release','A new version ships with rollback, to a few cases first.'],['Watch','Freshness, overrides and outcomes are tracked. Breaches suspend the change.'],['Retire','Unused or superseded items are removed, along with what depends on them.']]);
+tbl('t-chg',['What changed','What to redo','What you avoid'],[
+['A row or document was edited','Its changed pieces, their claims and the affected identities','Everything unchanged'],
+['A source was deleted or erased','All claims that rest only on it, plus embeddings, caches and summaries','Re-extraction'],
+['A term was renamed','The mapping','Any model call'],
+['A concept was added','Only document types likely to contain it','The full corpus'],
+['A concept was split or tightened','Claims of that type, from cached text','Re-reading documents'],
+['A new model or prompt','Nothing automatically. Test a sample, then backfill by value','A blind re-run'],
+['A match rule changed','Re-score cached pairs and publish merges and splits','Extraction']]);
+
+/* ---------- agents ---------- */
+tbl('t-mem',['Memory','Holds','Scope and life','Becomes shared knowledge by'],[
+['Short term','Messages, plan, tool results for this case','One thread or case; expires by policy','Summarising at case close'],
+['Long term','Facts and preferences with source and dates','User, team or organisation','Passing the curator and the owner'],
+['Trace','Steps taken, tools used, decision, outcome','Each run; kept for audit and learning','Clustering with outcomes, then a tested skill or rule']]);
+st('run',[['1. Intake','**Short term** opens a case. **Trace** opens with agent, model and skill versions.'],['2. Orient','Load a short profile from **long term**, and skill names only.'],['3. Plan','Fetch the chosen skill. Check **traces** of similar runs, both good and bad.'],['4. Gather','Query facts, metrics and text with permissions applied. Log the source and time of each.'],['5. Check rules','Test current policy in code where possible. Record pass or fail.'],['6. Find precedent','Look up past decisions that failed the same rule and are still valid.'],['7. Decide','Act or escalate by risk. **Short term** lets the run pause for days.'],['8. Act and record','Write to the system of record and save the decision together.'],['9. Outcome','Attach the result weeks later. Most demos skip this, and without it agents learn what was done, not what worked.'],['10. Consolidate','Expire raw notes. Send candidate facts and skills to the curator.']]);
+tbl('t-place',['Ask','Put it in'],[['Would several processes use this meaning?','Ontology registry'],['Is it about one customer, order or case?','Knowledge or context graph'],['Is the exact wording needed?','Text index'],['Is it how an expert proceeds?','Skill'],['Can it be computed or executed?','Tool'],['Must it hold even if the model is wrong or hijacked?','Policy engine'],['Does it prove the above still work?','Evaluation set']]);
+$('uber').innerHTML=[`**Tools are discovered automatically but stay off.** A crawler drafts tool descriptions from API definitions, and the owning team must [enable each one](${L.gw}). The same pattern fits ontology candidates.`,`**Skills are compiled from a spec and tested by removal.** Replaying real prompts without a skill [shows its worth](${L.sk}): for one, sessions without it had six times the tool errors.`,`**Benchmarks come from finished work.** Uber built [1,075 tasks](${L.bench}) from merged changes. A business version replays closed disputes or claims.`,`**Cost is measured per outcome.** The [software factory post](${L.fac}) pairs cost per result with a quality signal, and picks the model with the best trade-off of cost, quality and reliability for each workload.`,`**Apps act as the person using them.** [Vibe apps](${L.vibe}) hold no credentials for company data. More than half the builders work outside Engineering.`,`**Open problem:** Uber says rare, important, hard-to-judge workflows are still [difficult to evaluate](${L.sk}). Much of business operations looks like that.`].map(s=>`<li>${m(s)}</li>`).join('');
+tbl('t-risk',['Action','Example','Control'],[['Read, low sensitivity','Order status','Automatic, logged'],['Read, sensitive','Salary, personal data','Only if the user may see it; redact'],['Write, easy to undo','Draft a reply, add a tag','Automatic with undo; sample checks'],['Write, costly or external','Email a customer, change terms','One person confirms the exact action'],['Irreversible, financial or regulated','Payment, termination, filing','Fixed policy check plus two approvers; never the agent']]);
+
+/* ---------- r&d ---------- */
+$('rdl').innerHTML=Object.entries(ph).map(([k,t])=>`<h3>${t}</h3><table class="stack"><thead><tr><th>Programme</th><th>Question</th><th>Test</th><th>Stop if</th><th>Where</th></tr></thead><tbody>${P.filter(p=>p[2]===k).map(p=>`<tr><td>${p[1]}</td><td>${p[3]}</td><td>${p[4]}</td><td>${p[5]}</td><td><a href="#blocks" data-p="${p[0]}">Show blocks</a></td></tr>`).join('')}</tbody></table>`).join('');
+$('rdl').onclick=e=>{const a=e.target.closest('[data-p]');if(a){prog=a.dataset.p;flow=-1;mode='rd';draw();if(innerWidth<1081){e.preventDefault();$('panel').scrollIntoView()}}};
+
+/* ---------- offer ---------- */
+tbl('t-offer',['Stage','Length','What the client gets','How to charge'],[
+['Diagnostic','2 weeks','Map of systems and API rights, 50 to 100 expert-checked questions, a baseline score','Low fixed fee, credited to the pilot'],
+['Exception-queue pilot','6 to 8 weeks','Smallest useful ontology, certified; an agent in shadow mode, then supervised; four-arm results','Fixed price, released on evaluation results'],
+['Production domain','3 to 4 months','Live agent, curator loop, monitoring, handover','Fixed fee, with an optional capped bonus'],
+['Stewardship','Ongoing','Freshness, drift, change review, regression tests','Subscription per domain'],
+['Next domain','6 to 10 weeks each','Shared entities reused','Fixed price, falling with reuse']]);
+$('t-offer').insertAdjacentHTML('beforeend','<p class="tag" style="white-space:normal">Lengths are judgement, not market benchmarks. <b>The pilot length assumes the reusable core already exists.</b> Building that core the first time is about 135 person-weeks by the <a href="https://claude.ai/artifact/PNfUwoBbtNjmXPMpE5yxBJ#order">component breakdown</a>, and its longest chain of dependent parts is about 30 weeks if nothing overlaps. Build it before selling the first fixed-price pilot, or price the first one as a joint build. Track: correct resolutions, confident errors, escalations, cost per resolved case, expert minutes per certified concept, time from source change to updated knowledge, and concepts reused in the next domain.</p>');
+tbl('t-comp',['Who','What they sell','Where they leave room'],[
+['Databricks, Snowflake, Microsoft, AWS','Context and ontology features inside their own platform','Strongest inside their own boundary. Clients usually run several'],
+['Palantir','A mature [ontology with actions](https://palantir.com/docs/foundry/ontology-mcp/overview/), plus engineers on site','The ontology lives in Foundry'],
+['Atlan, Collibra','[Cross-platform context](https://atlan.com/know/what-is-the-enterprise-context-layer/) and [semantic mapping agents](https://www.collibra.com/blog/let-ai-do-the-mapping-introducing-collibra-s-semantic-agents). The closest neutral rivals, and possible partners','Centred on data and metadata. Ask how they prove lift on business cases'],
+['Glean','A graph of work, people and documents for search','Proprietary, and built for finding more than for certified facts'],
+['Accenture, Deloitte','Accenture’s maintained [Context Graph](https://www.snowflake.com/en/blog/agentic-enterprise-snowflake-accenture/) beside Snowflake; Deloitte’s reported [ontology service](https://it.impress.co.jp/articles/-/29714) in Japan','Scale and reach, often tied to a partner platform. Compete on domain depth and published acceptance results'],
+['OpenAI and Anthropic services firms','[Engineer-led deployment](https://techcrunch.com/2026/05/04/anthropic-and-openai-are-both-launching-joint-ventures-for-enterprise-AI-services/) around one lab’s models','Cannot easily claim to be neutral on models']]);
+$('t-comp').insertAdjacentHTML('beforeend','<p class="tag" style="white-space:normal">The right-hand column is judgement. Test it against two or three real buyers before relying on it. Whether a cross-platform layer beats a single native one has not been measured independently.</p>');
+tbl('t-risks',['Main risk','How the offering answers it'],[
+['Platforms absorb the layer','Own portable content, tests and process. Keep definitions as files with RDF and Ossie exports. Review build or buy each quarter'],
+['Application vendors block agents','Check API rights in the diagnostic. Use endorsed routes'],
+['The graph adds no value','The four-arm pilot shows it early, and the certified loop still works over plain files'],
+['Reviewers become the bottleneck','Approve rules and batches. Size the escalation rate to the people available'],
+['Who owns the ontology','The client owns its ontology, mappings, tests and traces. You keep tools, templates and generic patterns'],
+['Preview features slip','Commit to nothing in preview. Name a fallback']]);
+
+/* ---------- daybreak ---------- */
+tbl('t-day',['Keep and generalise','Into'],[
+['Event inbox, schedules, leases and budgets','The agent and curator runtime'],
+['Approvals that recheck permissions when they run','The certification desk for facts, merges, ontology and skill changes'],
+['Evidence-only review that fails closed','The evaluator, once it can replay cases and is calibrated'],
+['Act-as-person access','Permission-trimmed retrieval, plus separate identities for team agents'],
+['Catalogue with hashes and stale detection','Skills bound to concept versions'],
+['Data watches','Change events from source systems'],
+['Run, approval and verdict rows','The first context graph, after adding rule version, evidence and outcome']]);
+
+/* ---------- limits ---------- */
+$('avoid').innerHTML=['“Knowledge graphs triple accuracy.” A 2023 vendor result on GPT-4. Newer tests show gains of roughly 8 to 23 points from explicit semantics.','“95% of AI pilots fail.” See above.','“PostgreSQL 19 has graph queries” and “property graphs have no schema”. Both are out of date.','“LazyGraphRAG costs 0.1% of GraphRAG.” [Microsoft’s claim](https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/) conflicts with [an independent benchmark](https://arxiv.org/html/2506.05690v3), and the difference is unresolved.','“Our context graph learns by itself.” Independent evidence on agents forming reusable skills is [mixed](https://arxiv.org/abs/2605.24117).'].map(s=>`<li>${m(s)}</li>`).join('');
+const S=[['Your references',[['OpenAI: enterprise AI in 2027','https://openai.com/index/enterprise-ai-in-2027/'],['LangChain: building persistent agents',L.lpa],['Anthropic Institute: scaling agents','https://www.anthropic.com/institute/scaling-agents'],['LangChain: knowledge factory',L.lkf],['Neo4j: ontologies you shouldn’t build','https://medium.com/neo4j/the-ontologies-you-shouldnt-build-yourself-a-field-guide-for-knowledge-graph-builders-7088dab7c37c'],['Netflix: ontology-driven observability',L.nf],['Netflix: unified data architecture',L.uda],['Neo4j knowledge layer 1: shared context','https://neo4j.com/blog/agentic-ai/build-a-knowledge-layer-give-your-ai-agents-the-shared-context-to-succeed/'],['Neo4j knowledge layer 2: ontology',L.n2],['Neo4j knowledge layer 3: existing data','https://neo4j.com/blog/graph-database/build-a-knowledge-layer-turn-your-existing-data-into-context/'],['Neo4j knowledge layer 4: composite database',L.n4],['Neo4j knowledge layer 5: precedent',L.n5],['Neo4j: knowledge layer demo','https://github.com/neo4j-product-examples/knowledge-layer-demo'],['Neo4j: Create Context Graph','https://neo4j.com/blog/genai/introducing-create-context-graph/'],['Neo4j: Context Engine','https://neo4j.com/blog/news/neo4j-context-engine/'],['Neo4j: Neocarta','https://neo4j.com/blog/genai/build-a-semantic-layer-from-gcp-with-neocarta/'],['Uber: efficient software factory',L.fac],['Uber: agent skills',L.sk],['Uber: Vibe',L.vibe],['Uber: SWE benchmark',L.bench],['Uber: MCP gateway',L.gw],['NVIDIA: auto-ontology','https://github.com/NVIDIA/auto-ontology'],['Databricks: Unity Ontology','https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai'],['Daybreak','https://github.com/cwijayasundara/daybreak_v1.0']]],
+['Independent and academic evidence',[['RAG vs GraphRAG','https://arxiv.org/html/2502.11371v2'],['When to use graphs in RAG','https://arxiv.org/html/2506.05690v3'],['Agentic search and graphs','https://arxiv.org/html/2604.09666'],['Agents in production','https://arxiv.org/html/2512.04123v3'],['SkillsBench','https://arxiv.org/abs/2602.12670'],['SkillEvolBench','https://arxiv.org/abs/2605.24117'],['Text-to-SQL, Cypher and SPARQL','https://arxiv.org/pdf/2411.05521'],['Ontology verification with LLMs','https://arxiv.org/html/2507.14552v1'],['Entity matching costs','https://arxiv.org/html/2603.11051'],['Human effort per fact','https://arxiv.org/pdf/1907.09657'],['Semantics document and SQL accuracy','https://arxiv.org/abs/2604.25149'],['Forrester on context graphs','https://www.forrester.com/blogs/context-graphs-are-a-convergence-not-an-invention/'],['Verdantix on context graphs','https://www.verdantix.com/expertise/blog/context-graphs--transformational-architecture-or-familiar-ai-hype']]]];
+$('srcs').innerHTML=S.map(g=>`<details><summary>${g[0]} (${g[1].length})</summary><ul>${g[1].map(x=>`<li><a href="${x[1]}">${x[0]}</a></li>`).join('')}</ul></details>`).join('');
+
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.c).textContent);b.textContent='Copied'}catch{b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy',1800)});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={};document.querySelectorAll('input,select').forEach(e=>was[e.id]=v(e));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(d=>{if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else{e.value=b;for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))}})})</script>
+</body>
+</html>
